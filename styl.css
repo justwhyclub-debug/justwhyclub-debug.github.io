@@ -1,0 +1,38 @@
+/* Coming soon – petohli.com. Rovnaké farby a písma ako web: krémová #E9E6DF, hnedá #684333, modrá #6481A1. */
+@font-face { font-family: "Inter"; src: url("a/Inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("a/IBMPlexMono-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barriecito"; src: url("a/Barriecito-Regular.woff2") format("woff2"); font-display: swap; }
+:root { --bg: #E9E6DF; --ink: #684333; --acc: #6481A1; --pad: clamp(18px, 2vw, 32px); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+body { font: 500 13px/1.4 "Plex", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100svh; height: auto; display: grid; grid-template-rows: auto 1fr auto; padding: 18px var(--pad); }
+a { color: inherit; text-decoration: none; transition: opacity .2s; }
+a:hover { opacity: .55; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+p, h1 { margin: 0; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 28px; }
+.me { font: 400 22px/1 "Barriecito", sans-serif; letter-spacing: 0; }
+.links { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+.disp { font: 700 clamp(38px, 6.6vw, 118px)/.88 "Inter", sans-serif; font-variation-settings: "opsz" 32; letter-spacing: -.045em; }
+.acc { color: var(--acc); }
+video { display: block; width: 100%; object-fit: cover; }
+@media (max-width: 640px) { footer.row { flex-direction: column; } body { font-size: 12px; } }
+
+/* 1 film v okne */
+.v1 main { display: grid; place-items: center; padding: 5vh 0; }
+.v1 video { width: min(62vw, 112vh); aspect-ratio: 16 / 9; }
+@media (max-width: 640px) { .v1 main { margin: 0 calc(var(--pad) * -1); } .v1 video { width: 100vw; } }
+
+/* 2 film cez celú plochu */
+.v2 { color: var(--bg); background: var(--ink); isolation: isolate; }
+.v2 video { position: fixed; inset: 0; height: 100%; z-index: -1; }
+.v2 .shade { position: fixed; inset: 0; z-index: -1; background: rgba(42, 25, 18, .28); }
+.v2 .disp { font-size: clamp(58px, 14.2vw, 270px); line-height: .8; margin: 0 0 3vh -.05em; }
+
+/* 3 len písmo a Mr. Why */
+.v3 main { display: grid; grid-template-rows: auto 1fr auto; gap: 4vh; padding: 9vh 0 6vh; }
+.v3 .b { justify-self: end; text-align: right; }
+.v3 .a { max-width: 14ch; }
+.walker { place-self: center; height: clamp(84px, 13vh, 130px); aspect-ratio: 112 / 162; background: url("a/mr-why.png") 0 0 / 1200% 100% no-repeat; animation: walk 1s steps(12, jump-none) infinite; }
+@keyframes walk { to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .walker { animation: none; } }
