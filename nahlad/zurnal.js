@@ -59,9 +59,9 @@ L.onpointermove=lm;L.onpointerup=L.onpointercancel=lu;
 L.onkeydown=function(e){if(e.key==='Enter')drop()};
 
 /* odoslanie: Google Apps Script pod justwhyclub@gmail.com, návod v jwc/formular.gs */
-var ENDPOINT='';
+var ENDPOINT='https://script.google.com/macros/s/AKfycbyaUv9cDEfFjXbrPUAL4B120Py0Dqzb2sWLPdSAaT9pVbQz4s5sqdn9oJ8krrIsSx4U/exec';
 function post(d){
- if(!ENDPOINT)return /^(localhost|127\.0\.0\.1)$/.test(location.hostname)?Promise.resolve():Promise.reject();
+ if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return Promise.resolve(); /* na Macu sa nič neposiela */
  return fetch(ENDPOINT,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0});
 }
 window.JWC_send=post; /* používa aj kartička na kresle (kartky.js) */
