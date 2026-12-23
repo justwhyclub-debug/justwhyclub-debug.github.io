@@ -33,11 +33,28 @@
     }, function () { busy = false; st.textContent = 'That did not send. Please write to justwhyclub@gmail.com'; });
   };
 
-  /* nálepky */
-  var found = {};
-  [['h-s1', 'jwc/foto/nalepka-bordo.webp', 'Just Why Club sticker'], ['h-s2', 'jwc/foto/nalepka-holo.webp', 'Mr. Why sticker'], ['h-s3', 'jwc/foto/nalepka-kremova.webp', 'Just Why Club sticker']].forEach(function (s) {
-    $(s[0]).onclick = function () { found[s[0]] = 1; $('stki').src = s[1]; $('stki').alt = s[2]; $('stkt').textContent = ['You found all three stickers.', 'You found another one. One more to go.', 'You found a sticker. Two more are hiding in this room.'][3 - Object.keys(found).length]; open($('stkd'), this); };
+  /* nálepky: tri ukryté, po tretej prihláška do mesačného žrebovania o balík nálepiek. Postup si pamätá prehliadač. */
+  var KEY = 'jwc-stickers', found = {}, sd = $('stkd'), sf = sd.querySelector('form'), ss = sd.querySelector('.st'), sbusy = false;
+  try { found = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(found)); } catch (e) {} }
+  var STK = [['h-s1', 'jwc/foto/nalepka-bordo.webp', 'Just Why Club sticker'], ['h-s2', 'jwc/foto/nalepka-holo.webp', 'Mr. Why sticker'], ['h-s3', 'jwc/foto/nalepka-kremova.webp', 'Just Why Club sticker']];
+  STK.forEach(function (s) {
+    $(s[0]).onclick = function () {
+      found[s[0]] = 1; keep(); ss.textContent = '';
+      var left = STK.filter(function (x) { return !found[x[0]]; }).length;
+      sd.classList.toggle('all', !left); sd.classList.toggle('in-draw', !left && !!found.draw);
+      $('stki').src = s[1]; $('stki').alt = s[2];
+      $('stkt').textContent = left === 2 ? 'You found a sticker. Two more are hiding in this room.' : left === 1 ? 'You found another one. One more to go.' : '';
+      open(sd, this);
+    };
   });
+  sf.onsubmit = function (e) {
+    e.preventDefault(); if (sbusy) return; var m = sf.elements.email.value.trim();
+    if (!mail.test(m)) { ss.textContent = 'Please check the e-mail.'; sf.elements.email.focus(); return; }
+    sbusy = true; ss.textContent = 'Sending';
+    window.JWC_send({ kind: 'draw', email: m, news: sf.elements.news.checked, trap: sf.elements.trap.value }).then(function () { found.draw = 1; keep(); sbusy = false; ss.textContent = ''; sd.classList.add('in-draw'); sf.reset(); },
+      function () { sbusy = false; ss.textContent = 'That did not send. Please write to justwhyclub@gmail.com'; });
+  };
 
   /* pohľadnica */
   var pc = $('pc'), F = { q: $('pcq'), m: $('pcm'), f: $('pcf'), t: $('pct') }, em = $('pce'), hint = $('pch'), got = false, MAX = { q: 60, m: 140, f: 40, t: 40 };

@@ -67,8 +67,16 @@
 #pc.got .em { display: none; } #pc.got input, #pc.got textarea { pointer-events: none; }
 
 /* nájdená nálepka */
-#stkd { background: #2C3522; } #stkd .in { display: grid; justify-items: center; gap: 22px; padding: 20px; text-align: center; color: #F4EFE3; font: 500 15px/1.5 "Plex", monospace; }
-#stkd img { height: min(52vh, 420px); width: auto; transform: rotate(-5deg); filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .35)); }
+#stkd { background: #2C3522; color: #F4EFE3; font: 500 15px/1.5 "Plex", monospace; } #stkd .one { display: grid; justify-items: center; gap: 22px; padding: 20px; text-align: center; }
+#stkd .one img { height: min(52vh, 420px); width: auto; transform: rotate(-5deg); filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .35)); }
+#stkd .three { display: none; } #stkd.all .one { display: none; } #stkd.all .three { display: grid; justify-items: center; width: min(430px, 88vw); margin: 24px 0 80px; }
+.fan3 { display: flex; justify-content: center; align-items: center; height: min(27vh, 230px); margin-bottom: 18px; } .fan3 img { height: 86%; width: auto; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .35)); } .fan3 img:nth-child(1) { transform: rotate(-9deg); } .fan3 img:nth-child(2) { height: 100%; margin: 0 12px; transform: rotate(3deg); } .fan3 img:nth-child(3) { transform: rotate(8deg); }
+#stkd h2 { font: 600 clamp(36px, 9vw, 50px)/1 "Sharpie", cursive; text-align: center; margin-bottom: 14px; } #stkd form { position: relative; width: 100%; }
+#stkd label { display: block; margin-top: 20px; font-size: 13px; text-transform: uppercase; } #stkd [type=email] { display: block; width: 100%; box-sizing: border-box; margin-top: 3px; padding: 4px 0 6px; border: 0; border-bottom: 2px solid #F4EFE3; border-radius: 0; background: none; color: #F4EFE3; font: 600 25px/1.2 "Sharpie", cursive; }
+#stkd ::placeholder { color: #F4EFE3; opacity: .6; } #stkd label :focus-visible { box-shadow: inset 0 -3px 0 #EFC75A; }
+#stkd .ck { display: flex; align-items: center; gap: 11px; min-height: 44px; margin-top: 8px; text-transform: none; font-size: 14px; cursor: pointer; } #stkd .ck input { width: 20px; height: 20px; margin: 0; accent-color: #0047AB; } #stkd .ck input:focus-visible { outline: 3px solid #EFC75A; outline-offset: 2px; box-shadow: none; }
+#stkd .go { margin-top: 8px; } #stkd .st { margin-top: 12px; } #stkd .st:empty { display: none; } #stkd .sm { margin-top: 14px; font-size: 13px; opacity: .8; }
+#stkd .okd { display: none; text-align: center; } #stkd.in-draw form { display: none; } #stkd.in-draw .okd { display: block; }
 
 @media (max-width: 760px) {
   .obk { left: 16px; }
