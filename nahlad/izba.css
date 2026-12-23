@@ -8,8 +8,6 @@ html, body { height: 100%; overflow: hidden; }
 #rm button { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 #rm button:focus-visible { outline: 3px solid #F4EFE3; outline-offset: 3px; box-shadow: 0 0 0 7px var(--blue); border-radius: 4px; }
 #rm button img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: transform .35s var(--ease); pointer-events: none; }
-#rm .win { position: absolute; left: 45.833%; top: 40.465%; width: 8.333%; height: 15.116%; overflow: hidden; pointer-events: none; }
-#rm .win img { position: absolute; left: 22.9%; top: 15%; width: 56.1%; height: 125%; transform-origin: 50% 90%; transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
 /* nápovedy: vidieť ich stále, pri ukázaní zmodrejú */
 .tip { position: absolute; left: 50%; top: -8px; transform: translate(-50%, -100%); padding: 6px 10px; background: #F4EFE3; border: 2px solid #17120e; color: var(--blue); font: 500 13px/1.2 "Plex", monospace; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; transition: background .2s, color .2s, transform .3s var(--ease); pointer-events: none; }
 #rm button:focus-visible .tip { background: var(--blue); color: #F4EFE3; }
@@ -18,7 +16,6 @@ html, body { height: 100%; overflow: hidden; }
   #h-case:hover img { transform: translateY(-3.5%) rotate(-.8deg); }
   #h-journal:hover img { transform: translateY(-14%) rotate(-2deg); }
   #h-box:hover img { transform: translateY(-12%); }
-  #rm:has(#h-booth:hover) .win img { transform: rotate(7deg) translateY(2%); }
 }
 #rm button:active img { transform: scale(.98); }
 #h-booth .tip { top: 83%; } #h-cinema .tip { top: 58%; } #h-journal .tip { left: 92%; top: 262%; }

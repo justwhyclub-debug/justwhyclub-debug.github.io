@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="zurnal.css?b=7">
 <link rel="stylesheet" href="kino.css?b=5">
 <link rel="stylesheet" href="vizitka.css?b=5">
-<link rel="stylesheet" href="izba.css?b=17">
+<link rel="stylesheet" href="izba.css?b=18">
+<link rel="stylesheet" href="noc.css?b=1">
 <link rel="stylesheet" href="spis.css?b=6">
 <link rel="stylesheet" href="kartky.css?b=8">
 </head>
@@ -28,7 +29,7 @@
 <!-- House of Why: izba.css, izba.js, obrázky jwc/izba -->
 <main id="room" aria-label="House of Why"><h1 class="vh">House of Why</h1><div id="rm">
   <img src="jwc/izba/izba.webp?b=8" width="3360" height="1720" alt="A wood-panelled cinema lobby with film posters, a ticket booth, a cinema entrance, two cinema seats and a steel table." fetchpriority="high">
-  <span class="win"><img src="jwc/izba/seller.webp" alt=""></span>
+  <span class="win" id="win" aria-hidden="true"></span>
   <div id="hid">
     <button id="h-next" aria-label="A card on the chair: who should we film next?"><svg viewBox="0 0 400 580" aria-hidden="true"><path d="M0 0H400V580H0Z" fill="#F4EFE3" stroke="#17120e" stroke-width="24"/><path d="M12 78H388" stroke="#B8402B" stroke-width="12"/><path d="M50 44H170M260 44H350" stroke="#B8402B" stroke-width="14"/><g fill="#0047AB" style="font:700 66px/1 Sharpie"><text x="40" y="172">Who should</text><text x="40" y="258">we film</text><text x="40" y="344">next?</text></g><path d="M44 420H356M44 490H356" stroke="#17120e" stroke-width="9"/></svg></button>
     <button id="h-pc" aria-label="Turn the framed photo into a postcard"><span class="tip">Send a postcard</span></button>
@@ -42,6 +43,8 @@
   <button class="post" data-i="3" style="left:34.7%;top:26.9%;width:5.9%;height:16.1%" aria-label="Get a ticket: Masters of Siapo"><span class="tip">Get a ticket</span></button>
   <button id="h-case" style="left:23.976%;top:53.698%;width:11.583%;height:17.256%" aria-label="Open the archive of why"><img src="jwc/izba/case.webp?b=2" alt=""><span class="tip">Open the archive</span></button>
   <button id="h-booth" style="left:41.96%;top:20.3%;width:15.8%;height:51.7%" aria-label="Choose a movie at the ticket booth"><span class="tip">Choose a movie</span></button>
+  <button id="h-why" hidden aria-label="Wake up Mr. Why"></button>
+  <button id="h-lamp" aria-label="Lamp: turn the lights down" aria-pressed="false"></button>
   <button class="film" data-i="0" style="left:41.5%;top:24.60%;width:17.1%;height:2.62%" aria-label="Get a ticket: The Purpose of Creating"></button>
   <button class="film" data-i="1" style="left:41.5%;top:27.22%;width:17.1%;height:2.62%" aria-label="Get a ticket: TAO a river’s flow"></button>
   <button class="film" data-i="2" style="left:41.5%;top:29.84%;width:17.1%;height:2.62%" aria-label="Get a ticket: Where Nothing Matters"></button>
@@ -50,6 +53,7 @@
   <button id="h-journal" style="left:25.690%;top:74.465%;width:6.798%;height:4.767%" aria-label="Write us your why in the journal"><img src="jwc/izba/journal.webp?b=2" alt=""><span class="tip">Write us your why</span></button>
   <button id="h-box" style="left:31.762%;top:71.512%;width:5.262%;height:4.953%" aria-label="Open the journal and its box"><img src="jwc/izba/box.webp?b=2" alt=""></button>
   <button id="h-gramo" style="left:79.167%;top:54.07%;width:6.964%;height:14.186%" aria-label="Play the Just Why Club playlist" aria-pressed="false"><svg viewBox="1330 465 117 122" aria-hidden="true"><g transform="translate(1388.85 569.4) skewY(14) scale(1.35 1.7)"><g transform="translate(-6 -18) scale(1 .24)"><circle r="21" class="gr"/><circle r="16.5" class="gr"/><circle r="12" class="gr"/><g class="rec"><path class="sh" d="M7.5 -21.5A22.8 22.8 0 0 1 17.5 -14.6L9 -7.5A11.7 11.7 0 0 0 3.9 -11Z"/><path class="sh" d="M-7.5 21.5A22.8 22.8 0 0 1 -17.5 14.6L-9 7.5A11.7 11.7 0 0 0 -3.9 11Z"/><circle r="8.6" fill="#A63A27"/><path d="M-6 -2.5H6V2.5H-6Z" fill="#EADFCB"/></g><circle r="1.3" fill="#17120e"/></g><path class="a1" d="M32 -16V-26"/><path class="a2" d="M32 -16V-26"/><g transform="translate(32 -26) scale(1 .24)"><g class="ar"><path class="a1" d="M0 0L-22 20.8"/><path class="a2" d="M0 0L-22 20.8"/></g></g></g></svg><span class="tip">Play our playlist</span></button>
+  <img id="noc" alt="">
   <div id="tkr" class="tk" tabindex="0" role="button" aria-label="Your ticket. Take it to the cinema."></div><p id="tkh" class="tip" role="status"></p>
 </div></main>
 <aside id="pl" aria-label="Music"><p><span id="plm" role="status"></span><button id="plx" aria-label="Stop the music">Stop ×</button></p><div id="plb"><div id="plf"></div></div></aside>
@@ -175,6 +179,7 @@
 <script src="zurnal.js?b=11"></script>
 <script src="kino.js?b=6"></script>
 <script src="izba.js?b=9"></script>
+<script src="noc.js?b=1"></script>
 <script src="kartky.js?b=5"></script>
 <script src="gramofon.js?b=2"></script>
 <script src="vizitka.js?b=5"></script>
