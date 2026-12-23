@@ -1,15 +1,14 @@
 /* Izba podľa hodín návštevníka a Mr. Why v pokladni. Skúška: ?hour=20 alebo ?hour=1 v adrese. */
 (function () {
   var $ = function (i) { return document.getElementById(i); }, B = document.body, noc = $('noc'), lamp = $('h-lamp'), win = $('win'), why = $('h-why');
-  var q = /[?&]hour=(\d+)/.exec(location.search), hr = q ? +q[1] : new Date().getHours(), auto = hr >= 7 && hr < 18 ? '' : hr >= 18 && hr < 23 ? 'vecer' : 'noc';
-  var SRC = { vecer: 'jwc/izba/vecer.svg', noc: 'jwc/izba/noc.svg' };
+  var q = /[?&]hour=(\d+)/.exec(location.search), hr = q ? +q[1] : new Date().getHours(), dark = hr >= 18 || hr < 7, late = hr >= 23 || hr < 7;
 
   function light(m) {
-    if (m) noc.src = SRC[m];
+    if (m) noc.src = 'jwc/izba/vecer.svg?b=2';
     B.classList.toggle('dark', !!m); lamp.setAttribute('aria-pressed', !!m); lamp.setAttribute('aria-label', m ? 'Lamp: turn all the lights on' : 'Lamp: turn the lights down');
   }
-  light(auto);
-  lamp.onclick = function () { light(B.classList.contains('dark') ? '' : auto || 'vecer'); };
+  light(dark);
+  lamp.onclick = function () { light(!B.classList.contains('dark')); };
 
   /* Mr. Why: kresba je tá istá ako v pokladni zblízka */
   var g = $('k-seller'); win.innerHTML = '<svg viewBox="' + g.getAttribute('viewBox') + '">' + g.innerHTML + '</svg><i>z</i><i>z</i><i>z</i>';
@@ -34,5 +33,5 @@
     if (document.hidden || B.classList.contains('away') || B.classList.contains('hastk') || document.querySelector('dialog[open]')) { last = Date.now(); return; }
     if (Date.now() - last > IDLE && !win.classList.contains('sleep')) sleep();
   }, 2000);
-  if (auto === 'noc') sleep(true);
+  if (late) sleep(true);
 })();
