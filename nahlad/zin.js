@@ -11,7 +11,7 @@
     { slug: "satoyama", title: "Satoyama", sub: "Japan",                            pages: 44 },
     { slug: "samoa",    title: "Samoa",    sub: "Prototype, printed once",          pages: 34 },
     /* thread: zin je šitý niťou: vidno ju na chrbte obálky a v strednej dvojstrane, voľné konce visia dole. size: menší zin */
-    { slug: "india",    title: "India",    sub: "Small zine, bound with string",    pages: 16, ratio: .7727, v: 3, size: .62, real: true, thread: true }
+    { slug: "india",    title: "India",    sub: "Small zine, bound with string",    pages: 16, ratio: .7727, v: 4, size: .62, real: true, thread: true }
   ];
   var css = "\
 [data-zin]{position:relative;height:min(76vh,760px);perspective:1800px;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}\

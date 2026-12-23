@@ -18,16 +18,52 @@
   /* kde je v zábere človek (0 = vľavo, 1 = vpravo); na úzkom telefóne sa podľa toho oreže. [prvá snímka, stred] */
   var FOCUS = [[1, .5], [31, .4], [57, .68], [87, .48], [117, .66], [153, .42], [183, .36], [204, .5], [213, .27]];
   function focus(n) { for (var i = FOCUS.length - 1; i > 0; i--) if (n >= FOCUS[i][0]) return FOCUS[i][1]; return .5; }
+  /* telefón: ľahšie snímky (1280 px, každá druhá) */
+  var PHONE = matchMedia("(max-width: 760px)").matches && document.currentScript.getAttribute("data-base-m");
+  if (PHONE) base = PHONE;
+  var STEP = PHONE ? 2 : 1;
   var imgs = [];
-  for (var i = 1; i <= FRAMES; i++) {
-    var im = new Image();
-    im.decoding = "async";
-    imgs.push(im);
+  for (var i = 0; i < FRAMES; i++) { var im = new Image(); im.decoding = "async"; imgs.push(im); }
+  /* Snímky sa sťahujú postupne, najviac 4 naraz: najprv každá ôsma, potom štvrtá, potom zvyšok od miesta,
+     kde človek práve je. Keď klikne na inú stránku, sťahovanie sa hneď zastaví, aby preklik nečakal. */
+  var at = 0, busy = 0, stopped = false, st = [];
+  function load(i) {
+    if (i % STEP || st[i]) return;
+    st[i] = 1; busy++;
+    var im = imgs[i];
+    im.onload = function () { if (st[i] === 1) { st[i] = 2; busy--; pump(); } };
+    im.onerror = function () { if (st[i] === 1) { st[i] = 3; busy--; pump(); } };
+    im.src = base + String(i + 1).padStart(3, "0") + ext;
   }
-  // načítaj najprv prvú snímku každého záberu, potom zvyšok po poradí
-  function load(i) { if (!imgs[i].src) imgs[i].src = base + String(i + 1).padStart(3, "0") + ext; }
-  for (var s = 0; s < FRAMES; s += PER_SHOT) load(s);
-  setTimeout(function () { for (var i = 0; i < FRAMES; i++) load(i); }, 200);
+  function next() {
+    var g = [8, 4, STEP];
+    for (var k = 0; k < 3; k++) {
+      var best = -1, bd = 1e9;
+      for (var i = 0; i < FRAMES; i += g[k]) if (!st[i]) { var d = i >= at ? i - at : (at - i) * 2; if (d < bd) { bd = d; best = i; } }
+      if (best >= 0) return best;
+    }
+    return -1;
+  }
+  function pump() { while (!stopped && busy < 4) { var n = next(); if (n < 0) return; load(n); } }
+  function done() { return !busy && next() < 0; }
+  function stop() {
+    stopped = true;
+    for (var i = 0; i < FRAMES; i++) if (st[i] === 1) { st[i] = 0; busy--; imgs[i].onload = imgs[i].onerror = null; imgs[i].removeAttribute("src"); }
+  }
+  load(0); pump();
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+    if (/^https?:$/.test(a.protocol) && (a.origin !== location.origin || a.pathname !== location.pathname)) { stop(); setTimeout(function () { stopped = false; pump(); }, 8000); }
+  });
+  addEventListener("pagehide", stop);
+  addEventListener("pageshow", function (e) { if (e.persisted) { stopped = false; pump(); } });
+  /* Just Why Club: keď človek mieri na panáčika, priprav stránku aj izbu vopred */
+  document.querySelectorAll("a[data-pre]").forEach(function (a) {
+    var ok = false;
+    function pre() { if (ok) return; ok = true; fetch(a.href).catch(function () {}); new Image().src = a.getAttribute("data-pre"); }
+    ["pointerenter", "touchstart", "focus"].forEach(function (t) { a.addEventListener(t, pre, { passive: true }); });
+  });
 
   function tc(f) {
     var sec = Math.floor(f / FPS), fr = f % FPS;
@@ -62,6 +98,7 @@
       var p = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
       var f = Math.min(FRAMES - 1, Math.floor(p * FRAMES));
       sec.style.setProperty("--p", p.toFixed(4));
+      at = f;
       var shown = nearestLoaded(f);
       if (shown >= 0 && shown !== last) {
         var im = imgs[shown], cw = canvas.width, ch = canvas.height;
@@ -98,7 +135,7 @@
     });
     size();
     // ak snímky dobiehajú, prekresli
-    var poll = setInterval(function () { last = -1; draw(); if (imgs[FRAMES - 1].complete) clearInterval(poll); }, 400);
+    var poll = setInterval(function () { last = -1; draw(); if (done()) clearInterval(poll); }, 400);
   });
 
   // malé zábery, ktoré sa po prejdení myšou rozpohybujú (karty projektov)
