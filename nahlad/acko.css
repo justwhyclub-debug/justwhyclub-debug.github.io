@@ -157,3 +157,12 @@ html { scrollbar-color: var(--ink-soft) var(--bg); }
   .pwl .pwx { font-size: 15px; line-height: 1.42; } .pwr { margin-top: 16px; gap: 3px 8px; }
   .pwn { padding-top: 14px; gap: 1px 12px; } .pwn button { font-size: 10px; }
 }
+
+/* telefón: veta v úvode na viac riadkov, menej prázdna okolo projektov a zinov */
+@media (max-width: 760px) {
+  .end { padding: 0 var(--pad); } .end .line { white-space: normal; max-width: 24ch; margin: 0 auto; font-size: 14px; line-height: 1.5; text-wrap: balance; }
+  .wv { height: 40vh; }
+  .work, .zines { padding-top: 104px; } .work { padding-bottom: 8vh; }
+  .zines-head { flex-direction: column; align-items: flex-start; gap: 12px; } .zines-head .mono { text-align: left; max-width: 34ch; }
+  [data-zin] { height: 440px; }
+}

@@ -75,11 +75,12 @@
 
     /* ---------- carousel ---------- */
     var pos = 0, target = 0, dragging = false, dx0 = 0, pos0 = 0, moved = 0, reading = -1;
-    function cw() { return Math.min(window.innerWidth * .2, 290); }
+    function cw() { return innerWidth < 761 ? Math.min(innerWidth * .5, 260) : Math.min(innerWidth * .2, 290); }
+    function pk(w) { return Math.min(1.32, (innerWidth - 24) / 2 / w); }   /* zväčšenie pri čítaní: dvojstrana sa musí zmestiť na telefón */
     function layout() {
-      var w = cw(); stage.style.setProperty("--cw", w + "px"); stage.style.setProperty("--pw", (w * 1.32) + "px");
+      var w = cw(); stage.style.setProperty("--cw", w + "px"); stage.style.setProperty("--pw", (w * pk(w)) + "px");
       if (book && reading >= 0) {   // celé párne pixely a výška podľa nich: hrana strany nesmie padnúť na polovicu pixelu
-        var bz = ZINES[reading], bw = 2 * Math.round(w * 1.32 * (bz.size || 1) / 2), bh = 2 * Math.round(bw / (bz.ratio || .705) / 2);
+        var bz = ZINES[reading], bw = 2 * Math.round(w * pk(w) * (bz.size || 1) / 2), bh = 2 * Math.round(bw / (bz.ratio || .705) / 2);
         var ox = stage.clientWidth / 2 % 1, oy = stage.clientHeight / 2 % 1;
         book.style.setProperty("--pw", bw + "px"); book.style.height = bh + "px";
         book.style.margin = (-bh / 2 - oy) + "px 0 0 " + (-bw - ox) + "px";
@@ -87,7 +88,7 @@
       covers.forEach(function (c, i) {
         var d = i - pos, ad = Math.abs(d);
         c.style.setProperty("--cw", w * (ZINES[i].size || 1) + "px");
-        var sel = reading === i, pop = sel ? 1.32 : 1;
+        var sel = reading === i, pop = sel ? pk(w) : 1;
         c.style.transform = "translateX(" + (sel ? 0 : d * w * 1.32) + "px) translateZ(" + (sel ? 80 : -ad * 120) + "px) rotateY(" + (sel ? 0 : clamp(-d * 18, -40, 40)) + "deg) scale(" + pop + ")";
         c.style.zIndex = sel ? 50 : 20 - Math.round(ad * 4);
       });

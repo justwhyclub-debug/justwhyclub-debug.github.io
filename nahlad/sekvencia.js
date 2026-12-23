@@ -15,6 +15,9 @@
   ];
   var base = document.currentScript.getAttribute("data-base") || "seq/";
   var ext = document.currentScript.getAttribute("data-ext") || ".jpg";
+  /* kde je v zábere človek (0 = vľavo, 1 = vpravo); na úzkom telefóne sa podľa toho oreže. [prvá snímka, stred] */
+  var FOCUS = [[1, .5], [31, .4], [57, .68], [87, .48], [117, .66], [153, .42], [183, .36], [204, .5], [213, .27]];
+  function focus(n) { for (var i = FOCUS.length - 1; i > 0; i--) if (n >= FOCUS[i][0]) return FOCUS[i][1]; return .5; }
   var imgs = [];
   for (var i = 1; i <= FRAMES; i++) {
     var im = new Image();
@@ -68,6 +71,9 @@
         ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
         last = shown;
       }
+      /* telefón: záber je širší než obrazovka, posuň ho tak, aby bolo vidno človeka */
+      var over = Math.max(0, (cr.width - innerWidth) / 2);
+      canvas.style.transform = over > 1 && innerWidth < 761 ? "translateX(" + Math.max(-over, Math.min(over, (.5 - focus(Math.max(shown, 0) + 1)) * cr.width)).toFixed(1) + "px)" : "";
       var shot = Math.floor(f / PER_SHOT);
       sec.querySelectorAll("[data-tc]").forEach(function (el) { el.textContent = tc(f); });
       sec.querySelectorAll("[data-frame]").forEach(function (el) { el.textContent = String(f + 1).padStart(3, "0") + " / " + FRAMES; });

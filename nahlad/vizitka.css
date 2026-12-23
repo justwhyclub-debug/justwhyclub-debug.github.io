@@ -16,4 +16,9 @@
 .viz a:hover { opacity: .55; }
 .viz a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
+.viz .cp { position: relative; margin: 0 0 0 .9em; padding: 0; border: 0; background: none; color: #6481A1; font: inherit; cursor: pointer; }
+.viz .cp::after { content: ""; position: absolute; inset: -11px -14px; }
+.viz .cp:hover { text-decoration: underline; text-underline-offset: 3px; }
+.viz .cp:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
 @media (prefers-reduced-motion: reduce) { .viz, .viz::backdrop { animation: none !important; } }
