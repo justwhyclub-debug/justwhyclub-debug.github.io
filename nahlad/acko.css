@@ -166,3 +166,4 @@ html { scrollbar-color: var(--ink-soft) var(--bg); }
   .zines-head { flex-direction: column; align-items: flex-start; gap: 12px; } .zines-head .mono { text-align: left; max-width: 34ch; }
   [data-zin] { height: 440px; }
 }
+@media (max-width: 760px) { .pwi figure { justify-content: center; } }
