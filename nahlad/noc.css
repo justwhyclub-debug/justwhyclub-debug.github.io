@@ -1,4 +1,4 @@
-/* Izba podľa hodín návštevníka (cez deň plné svetlo, od 18:00 jemne stlmené) a Mr. Why v pokladni: čaká, zaspí, zľakne sa. Skript noc.js, tma jwc/izba/vecer.svg */
+/* Izba podľa hodín návštevníka (cez deň plné svetlo, od 22:30 jemne stlmené) a Mr. Why v pokladni: čaká, zaspí, zľakne sa. Skript noc.js, tma jwc/izba/vecer.svg */
 #rm > #noc { z-index: 3; opacity: 0; transition: opacity .5s; pointer-events: none; }
 .dark #rm > #noc { opacity: 1; } .dark.away #rm > #noc { opacity: 0; }
 #rm .tip { z-index: 4; }

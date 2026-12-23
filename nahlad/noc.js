@@ -1,7 +1,7 @@
-/* Izba podľa hodín návštevníka a Mr. Why v pokladni. Skúška: ?hour=20 alebo ?hour=1 v adrese. */
+/* Izba podľa hodín návštevníka a Mr. Why v pokladni. Skúška: ?hour=22.5 alebo ?hour=12 v adrese. */
 (function () {
   var $ = function (i) { return document.getElementById(i); }, B = document.body, noc = $('noc'), lamp = $('h-lamp'), win = $('win'), why = $('h-why');
-  var q = /[?&]hour=(\d+)/.exec(location.search), hr = q ? +q[1] : new Date().getHours(), dark = hr >= 18 || hr < 7, late = hr >= 23 || hr < 7;
+  var q = /[?&]hour=([\d.]+)/.exec(location.search), hr = q ? +q[1] : new Date().getHours() + new Date().getMinutes() / 60, dark = hr >= 22.5 || hr < 7, late = hr >= 23 || hr < 7;
 
   function light(m) {
     if (m) noc.src = 'jwc/izba/vecer.svg?b=2';
