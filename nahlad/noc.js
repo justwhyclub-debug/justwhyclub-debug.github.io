@@ -1,10 +1,10 @@
 /* Izba podľa hodín návštevníka a Mr. Why v pokladni. Skúška: ?hour=22.5 alebo ?hour=12 v adrese. */
 (function () {
   var $ = function (i) { return document.getElementById(i); }, B = document.body, noc = $('noc'), lamp = $('h-lamp'), win = $('win'), why = $('h-why');
-  var q = /[?&]hour=([\d.]+)/.exec(location.search), hr = q ? +q[1] : new Date().getHours() + new Date().getMinutes() / 60, dark = hr >= 22.5 || hr < 7, late = hr >= 23 || hr < 7;
+  var q = /[?&]hour=([\d.]+)/.exec(location.search), hr = q ? +q[1] : new Date().getHours() + new Date().getMinutes() / 60, dark = hr >= 22.5 || hr < 7, late = dark;
 
   function light(m) {
-    if (m) noc.src = 'jwc/izba/vecer.svg?b=2';
+    if (m) noc.src = 'jwc/izba/noc.svg?b=2';
     B.classList.toggle('dark', !!m); lamp.setAttribute('aria-pressed', !!m); lamp.setAttribute('aria-label', m ? 'Lamp: turn all the lights on' : 'Lamp: turn the lights down');
   }
   light(dark);
