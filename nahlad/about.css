@@ -29,3 +29,5 @@
   .ab .about .lead { margin: 0; } .r2 .about .lead { font-size: 29px; }
   .ab .about .txt { order: 1; } .ab .about .sv { order: 2; } .ab .about .cl { order: 3; } .ab .about .ct { order: 4; }
 }
+
+.ct .bk { color: #6481A1; white-space: nowrap; }

@@ -4,7 +4,7 @@
   d.className = "viz"; d.setAttribute("aria-label", "Contact");
   d.innerHTML =
     '<div class="viz-c">' +
-    '<h2>Peter<br>Hlinka</h2><ul>' +
+    '<h2>Peter<br>Hlinka</h2><p class="bk">Open for bookings 2027</p><ul>' +
     '<li><a href="mailto:petohli@gmail.com">petohli@gmail.com</a><button type="button" class="cp" aria-label="Copy the e-mail address">Copy</button></li>' +
     '<li><a href="tel:+436702048054">AT +43 670 2048054</a></li>' +
     '<li><a href="tel:+421908277386">SK +421 908 277 386</a></li>' +

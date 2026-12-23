@@ -167,3 +167,6 @@ html { scrollbar-color: var(--ink-soft) var(--bg); }
   [data-zin] { height: 440px; }
 }
 @media (max-width: 760px) { .pwi figure { justify-content: center; } }
+
+/* Open for bookings: v pätičke pri kontakte */
+.contact .bk { flex: none; }
