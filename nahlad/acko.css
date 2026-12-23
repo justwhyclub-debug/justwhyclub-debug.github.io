@@ -1,0 +1,159 @@
+/* Ačko – Petrov web. Krémová plocha #E9E6DF, hnedé písmo #684333, žiadne čiary.
+   Písmo podľa Petrovho príkladu: ťažký grotesk vo verzálkach (Satoshi) + drobné mono verzálky (IBM Plex Mono).
+   Hra s veľkosťami: obrie bloky textu vs. drobné popisky. */
+@font-face { font-family: "Satoshi"; src: url("fonty/Satoshi-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("fonty/Satoshi-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("fonty/Satoshi-Bold.otf") format("opentype"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fonty/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fonty/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+
+:root { --bg: #E9E6DF; --ink: #684333; --ink-soft: rgba(104, 67, 51, .5); --pad: clamp(18px, 2vw, 32px); }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 400 15px/1.45 "Plex", ui-monospace, monospace; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--ink); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+html { scrollbar-color: var(--ink-soft) var(--bg); }
+
+.disp { font-family: "Satoshi", sans-serif; font-weight: 700; font-variation-settings: "opsz" 32; text-transform: uppercase; letter-spacing: -.045em; line-height: .86; margin: 0; }
+.mono { font: 500 13px/1.35 "Plex", monospace; letter-spacing: .04em; text-transform: uppercase; }
+
+/* horné menu: objaví sa, keď úvodný záber naplní obrazovku */
+:root { --acc: #6481A1; }
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; justify-content: space-between; align-items: baseline; padding: 18px var(--pad); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1), color .4s; }
+.nav.show { opacity: 1; transform: none; pointer-events: auto; }
+.nav.on-video { color: var(--bg); }
+.nav nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+.nav a { transition: opacity .2s; }
+.nav a:hover { opacity: .55; }
+.nav .me { font-family: "Barriecito", sans-serif; font-weight: 400; font-size: 22px; line-height: 1; }
+
+/* úvod: plátno má vždy veľkosť obrazovky, okno sa len odkrýva (nič sa nenaťahuje) */
+.seq { height: 480vh; position: relative; }
+.stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.frame { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: 16 / 9;
+  --q: min(1, var(--p, 0) * 1.3);
+  width: calc(44vw + var(--q) * (max(100vw, 177.78vh) - 44vw)); }
+.frame canvas { width: 100%; height: 100%; display: block; }
+.intro-meta { position: absolute; inset: auto var(--pad) 18px var(--pad); display: flex; justify-content: center; opacity: calc(1 - var(--p, 0) * 6); }
+.end { position: absolute; left: 0; right: 0; top: 50%; text-align: center; color: var(--bg); opacity: 0; transform: translateY(calc(-50% + 14px)); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.seq.is-end .end { opacity: 1; transform: translateY(-50%); }
+.end .line { display: block; white-space: nowrap; font: 500 clamp(12px, 1vw, 15px)/1 "Plex", monospace; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 14px rgba(40,24,18,.5); }
+@font-face { font-family: "Barriecito"; src: url("fonty/Barriecito-Regular.ttf") format("truetype"); font-display: swap; }
+
+/* manifest: hra s veľkosťami */
+.manifest { min-height: 100vh; padding: 14vh var(--pad) 10vh; display: grid; grid-template-rows: auto 1fr auto; gap: 6vh; }
+.manifest .a { font-size: clamp(48px, 6.6vw, 118px); max-width: 19ch; }
+.manifest .mid { color: var(--acc); }
+.manifest .mid { align-self: center; justify-self: center; }
+.manifest .b { font-size: clamp(48px, 6.6vw, 118px); justify-self: end; text-align: right; max-width: 22ch; }
+
+/* work: zoznam naľavo, fotka v pôvodnom formáte v strede voľného miesta; mení sa kurzorom */
+.sub { color: var(--acc); }
+.work { padding: 12vh var(--pad) 14vh; }
+.work > .sub { margin-bottom: 4vh; }
+.work-grid { display: grid; grid-template-columns: minmax(260px, 4fr) 8fr; gap: clamp(24px, 3.5vw, 64px); align-items: start; }
+.wl { list-style: none; margin: 0; padding: 0; }
+.wl button { all: unset; cursor: pointer; display: block; font-family: "Satoshi"; font-weight: 700; text-transform: uppercase; letter-spacing: -.035em; font-size: clamp(20px, 2.1vw, 34px); line-height: 1.04; opacity: .32; transition: opacity .25s, transform .45s cubic-bezier(.2,.8,.2,1); }
+.wl li.on button { opacity: 1; transform: translateX(10px); }
+.wl button:hover { opacity: .75; }
+.wv { position: sticky; top: 12vh; height: 72vh; cursor: zoom-in; }
+.wv figure, .pwi figure { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(12px); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.wv figure.on, .pwi figure.on { opacity: 1; transform: none; }
+.wv img, .pwi img { max-width: var(--fit, 100%); max-height: var(--fit, 100%); width: auto; height: auto; display: block; }
+
+/* detail: okienko, ktoré sa vysunie dopredu; klik mimo neho ho zavrie */
+.pw { position: fixed; inset: 0; z-index: 60; background: rgba(233,230,223,.82); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .35s ease; cursor: zoom-out; }
+.pw.open { opacity: 1; pointer-events: auto; }
+.pwin { position: relative; cursor: auto; width: min(1240px, 90vw); height: min(780px, 82vh); background: #EFEBE3; box-shadow: 0 30px 80px rgba(60,35,25,.22); display: grid; grid-template-columns: minmax(240px, 3fr) 8fr 72px; gap: clamp(20px, 2.6vw, 44px); padding: clamp(24px, 3vw, 48px); transform: translateY(28px) scale(.96); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.pw.open .pwin { transform: none; }
+.pwl { display: flex; flex-direction: column; min-height: 0; }
+.pwl .disp { font-size: clamp(34px, 3.8vw, 68px); margin: 0; }
+.pwx { font: 400 clamp(16px, 1.15vw, 19px)/1.45 "Satoshi", sans-serif; max-width: 32ch; margin: 20px 0 0; }
+.pwn { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; padding-top: 24px; }
+.pwn button { all: unset; cursor: pointer; font: 500 11px/1.5 "Plex", monospace; letter-spacing: .04em; text-transform: uppercase; opacity: .4; transition: opacity .2s; }
+.pwn button:hover, .pwn button.on { opacity: 1; }
+.pwn button.on { color: var(--acc); }
+.pwi { position: relative; min-height: 0; }
+.pwt { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; scrollbar-width: none; justify-content: safe center; }
+.pwt::-webkit-scrollbar { display: none; }
+.pwt button { all: unset; cursor: pointer; flex: 0 1 72px; min-height: 26px; width: 72px; height: 72px; opacity: .4; transition: opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
+.pwt button.on { opacity: 1; transform: translateX(-6px); }
+.pwt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ziny */
+.zines { padding: 12vh 0 4vh; overflow: hidden; }
+.zines-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 var(--pad); gap: 24px; }
+.zines-head .disp { font-size: clamp(64px, 11vw, 200px); }
+.zines-head .mono { text-align: right; max-width: 28ch; }
+
+/* kontakt */
+.contact { padding: 14vh var(--pad) 5vh; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; }
+.contact p { margin: 0; max-width: 72ch; line-height: 1.6; }
+.contact a { flex: none; line-height: 1.6; }
+.contact a:hover { opacity: .55; }
+
+@media (max-width: 760px) {
+  .frame { width: calc(86vw + var(--q) * (max(100vw, 177.78vh) - 86vw)); }
+  .work-grid { grid-template-columns: 1fr; } .wv { position: relative; top: 0; order: -1; height: 56vh; } .pwin { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; overflow-y: auto; } .pwt { flex-direction: row; justify-content: flex-start; overflow-x: auto; } .pwt button { flex: 0 0 72px; } .pwn { display: none; }
+  .manifest .a, .manifest .b { font-size: 9.6vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wv figure, .pwi figure, .end, .nav, .pw, .pwin { transition: none; }
+}
+
+
+.frame canvas { position: relative; z-index: 1; } .end { z-index: 3; }
+
+/* Just Why Club v strede menu: samostatný projekt */
+.nav .jwc { color: #0047AB; position: absolute; left: 50%; transform: translateX(-50%); }
+.nav .jwc:hover { opacity: .55; }
+
+/* Mr. Why namiesto nápisu Just Why Club */
+.nav .jwc { top: 50%; transform: translate(-50%, -50%); line-height: 0; }
+.nav .jwc .walker { display: block; height: 44px; aspect-ratio: 112 / 162; background: url("jwc/foto/mr-why-chodza.png?v=4") 0 0 / 1200% 100% no-repeat; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.nav .jwc:hover .walker { transform: rotate(-8deg) scale(1.08); }
+
+/* mobil: menu v dvoch riadkoch, aby Mr. Why neprekrýval odkazy */
+@media (max-width: 760px) {
+  .nav { flex-wrap: wrap; row-gap: 14px; padding-top: 14px; padding-bottom: 12px; }
+  .nav .me { flex: 1 0 100%; white-space: nowrap; line-height: 30px; }
+  .nav nav { width: 100%; justify-content: space-between; }
+  .nav .jwc { top: 8px; transform: translateX(-50%); }
+}
+
+@media (max-width: 760px) { .contact { flex-direction: column; align-items: flex-start; } }
+
+/* film v okienku projektu */
+.pwi figure:not(.on) { pointer-events: none; }
+.pwi .film { cursor: pointer; }
+.pwi video { max-width: 100%; max-height: 100%; display: block; background: #2A1F18; }
+.pwi iframe { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; border: 0; display: block; }
+.pwi .play { all: unset; cursor: pointer; position: absolute; left: calc(var(--l) + 18px); top: calc(var(--t) + var(--h) - 18px); transform: translateY(-100%); display: flex; align-items: center; gap: .5em; white-space: nowrap; color: #E9E6DF; font: 700 clamp(16px, 1.45vw, 21px)/1 "Satoshi", sans-serif; letter-spacing: -.01em; }
+.pwi .play svg { flex: none; width: .62em; fill: currentColor; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.pwi .film:hover .play svg { transform: translateX(.2em); }
+.pwi .play:focus-visible { outline: 2px solid #6481A1; outline-offset: 4px; }
+
+/* sadzba okienka: veľký názov cez celú šírku, pod ním text a fotka v jednej línii */
+.pwin { grid-template-columns: minmax(230px, 31ch) 1fr 72px; grid-template-rows: auto minmax(0, 1fr); row-gap: clamp(20px, 2.4vw, 34px); }
+.pwh { grid-column: 1 / 3; margin: 0 0 0 -.055em; font-size: clamp(38px, 5.4vw, 84px); line-height: .86; }
+.pwl { grid-column: 1; grid-row: 2; }
+.pwi { grid-column: 2; grid-row: 2; }
+.pwt { grid-column: 3; grid-row: 1 / 3; }
+.pwi figure { align-items: flex-start; justify-content: flex-end; }
+.pwl .pwx { margin: -.3em 0 0; max-width: none; font: 400 16px/1.5 "Satoshi", sans-serif; letter-spacing: 0; text-wrap: pretty; }
+.pwr { margin: 24px 0 0; display: grid; grid-template-columns: 5.5ch 1fr; gap: 6px 8px; font-size: 11px; line-height: 1.45; }
+.pwr dt { opacity: .55; } .pwr dd { margin: 0; } .pwr [hidden] { display: none; }
+@media (max-width: 760px) {
+  .pwin { grid-template-columns: 1fr; grid-template-rows: auto auto minmax(180px, 1fr) auto; }
+  .pwh, .pwl, .pwi, .pwt { grid-column: 1; grid-row: auto; }
+}
+.pwr a { color: var(--acc); } .pwr a:hover { opacity: .6; }
+@media (max-width: 760px) { .pwin { grid-template-rows: auto auto minmax(180px, 1fr) auto; } .pwl { display: block; min-height: auto; } }
+/* nízke okno prehliadača: aby sa ľavý stĺpec zmestil */
+@media (min-width: 761px) and (max-height: 780px) {
+  .pwin { height: 90vh; padding: 28px 34px; row-gap: 18px; } .pwh { font-size: clamp(34px, 4.4vw, 60px); }
+  .pwl .pwx { font-size: 15px; line-height: 1.42; } .pwr { margin-top: 16px; gap: 3px 8px; }
+  .pwn { padding-top: 14px; gap: 1px 12px; } .pwn button { font-size: 10px; }
+}

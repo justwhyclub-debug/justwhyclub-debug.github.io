@@ -1,0 +1,300 @@
+@font-face { font-family: "Satoshi"; src: url("fonty/Satoshi-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("fonty/Satoshi-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("fonty/Satoshi-Bold.otf") format("opentype"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fonty/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fonty/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barriecito"; src: url("fonty/Barriecito-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Sharpie"; src: url("fonty/Sharpie-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --bg: #E9E6DF; --ink: #684333; --blue: #0047AB; --okra: #AB6400;
+  --case: #8E9094; --case-dk: #6F7276; --case-lt: #A4A6A9;
+  --kraft: #C99A62; --kraft-dk: #A97B47; --kraft-lt: #DDB680;
+  --folder: #E6CC8F; --paper: #F2EEE4; --red: #B8402B;
+  --pad: clamp(16px, 2.4vw, 36px);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.45 "Satoshi", sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.mono { font: 500 12px/1.4 "Plex", monospace; letter-spacing: .05em; text-transform: uppercase; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* menu – rovnaké ako na hlavnej stránke */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; justify-content: space-between; align-items: baseline; padding: 18px var(--pad); font: 500 12px/1.4 "Plex", monospace; letter-spacing: .05em; text-transform: uppercase; }
+.nav nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+.nav a:hover { opacity: .55; }
+.nav .me { font: 400 22px/1 "Barriecito", sans-serif; text-transform: none; letter-spacing: 0; }
+.nav .jwc { color: var(--blue); position: absolute; left: 50%; transform: translateX(-50%); }
+
+/* scéna */
+.stage { position: fixed; inset: 0; }
+.desk { position: absolute; inset: 0; z-index: 15; pointer-events: none; }
+.hint, .tag, .closeall { position: absolute; z-index: 30; }
+.hint { left: 50%; bottom: 7vh; transform: translateX(-50%); color: var(--blue); transition: opacity .4s; }
+.stage.open .hint { opacity: 0; }
+.closeall { all: unset; position: absolute; z-index: 30; right: var(--pad); bottom: 22px; cursor: pointer; font: 500 12px/1.4 "Plex", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); opacity: 0; pointer-events: none; transition: opacity .4s; }
+.stage.open .closeall { opacity: 1; pointer-events: auto; }
+.closeall:hover { opacity: .55 !important; }
+.tag { left: 0; top: 0; pointer-events: none; background: var(--paper); padding: 6px 10px; border-radius: 3px; box-shadow: 0 6px 18px rgba(60,35,25,.14); opacity: 0; transform: translate(-50%, -150%) scale(.94); transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1); white-space: nowrap; }
+.tag.on { opacity: 1; transform: translate(-50%, -150%) scale(1); }
+.tag em { font-style: normal; opacity: .5; margin-left: 6px; }
+
+/* folder vytiahnutý na stôl */
+.loose { position: absolute; z-index: 20; width: min(250px, 34vw); aspect-ratio: 1.38; pointer-events: auto; cursor: grab; touch-action: none; transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .3s; box-shadow: 0 18px 30px -16px rgba(50,30,20,.5); background: var(--folder); border-radius: 2px 6px 4px 4px; }
+.loose.drag { cursor: grabbing; transition: box-shadow .3s; box-shadow: 0 30px 50px -18px rgba(50,30,20,.55); z-index: 25; }
+.loose .ltab { position: absolute; top: -9%; left: 8%; width: 36%; height: 10%; background: var(--folder); border-radius: 5px 5px 0 0; }
+.loose .ph { position: absolute; left: 8%; top: 12%; width: 34%; aspect-ratio: .82; object-fit: cover; box-shadow: 0 2px 4px rgba(0,0,0,.18); }
+.loose .ttl { position: absolute; left: 8%; bottom: 10%; font: 600 15px/1.1 "Satoshi", sans-serif; letter-spacing: -.01em; color: #2D2119; }
+.loose .fin { position: absolute; right: 9%; top: 10%; font: 800 15px/1 "Satoshi", sans-serif; letter-spacing: -.02em; color: #2D2119; }
+.loose .ink { position: absolute; right: 12%; top: 38%; font: 400 18px/1 "Sharpie", cursive; color: #5B4632; transform: rotate(-8deg); }
+.loose svg.clip { position: absolute; left: 4%; top: 6%; width: 18px; height: 52px; }
+
+/* spis: rozložený folder */
+.dos { position: fixed; inset: 0; z-index: 60; background: rgba(233,230,223,.9); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .35s; }
+.dos.open { opacity: 1; pointer-events: auto; }
+.spread { width: min(1180px, 92vw); height: min(760px, 84vh); display: grid; grid-template-columns: 1fr 1fr; background: var(--folder); border-radius: 4px; box-shadow: 0 40px 80px -30px rgba(60,35,25,.45); transform: translateY(30px) scale(.94) rotate(-.6deg); transition: transform .7s cubic-bezier(.2,.8,.2,1); position: relative; }
+.dos.open .spread { transform: none; }
+.spread::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(120,85,40,.18); }
+.pg { position: relative; padding: clamp(24px, 3.2vw, 52px); min-height: 0; }
+.left { display: flex; flex-direction: column; gap: 18px; overflow-y: auto; scrollbar-width: none; }
+.stamp { position: absolute; right: 9%; top: 6%; font: 800 clamp(20px, 2vw, 30px)/1 "Satoshi", sans-serif; letter-spacing: -.02em; color: #2D2119; }
+.label { align-self: flex-start; background: var(--paper); padding: 22px 34px; transform: rotate(-1.5deg); box-shadow: 0 4px 10px rgba(60,35,25,.12); margin-top: 8px; }
+.label h1 { margin: 0; font: 700 clamp(24px, 2.6vw, 40px)/1 "Satoshi", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.meta { color: #5A4330; }
+.txt { margin: 0; max-width: 40ch; font: 400 clamp(15px, 1.1vw, 17px)/1.5 "Satoshi", sans-serif; color: #2D2119; }
+.pencil { margin: 0; font: 400 clamp(20px, 1.8vw, 28px)/1.1 "Sharpie", cursive; color: #5B4632; transform: rotate(-4deg); align-self: flex-end; margin-right: 8%; }
+.film { align-self: flex-start; background: var(--blue); color: var(--paper); padding: 12px 16px; border-radius: 2px; }
+.film:hover { opacity: .85; }
+.film[hidden] { display: none; }
+.right { position: relative; }
+.pin { position: absolute; margin: 0; width: var(--w); transform: rotate(var(--rot)); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .3s; box-shadow: 0 6px 14px rgba(40,25,15,.22); background: var(--paper); padding: 6px; cursor: pointer; }
+.pin img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.pin:hover { transform: rotate(0deg) scale(1.03); z-index: 9; box-shadow: 0 18px 34px rgba(40,25,15,.3); }
+.pin svg.clip { position: absolute; right: 14%; top: -18px; width: 22px; height: 60px; }
+.back { all: unset; position: fixed; right: var(--pad); bottom: 22px; cursor: pointer; font: 500 12px/1.4 "Plex", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); }
+.back:hover { opacity: .55; }
+
+@media (max-width: 760px) {
+  .spread { grid-template-columns: 1fr; overflow-y: auto; height: 86vh; }
+  .right { min-height: 120vw; }
+  .spread::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold, .lid, .loose, .spread, .dos, .pin { transition: none !important; }
+}
+
+.case { transition: top .8s cubic-bezier(.2,.8,.2,1); }
+
+
+/* ===== kufrík v 3D ===== */
+.case { --w: min(420px, 60vw); --h: calc(var(--w) * .56); --d: calc(var(--w) * .26);
+  position: absolute; left: 50%; top: 54%; width: calc(var(--w) * 2); height: calc(var(--h) * 2.8); transform: translate(-50%, -50%); z-index: 10; perspective: 1700px; perspective-origin: 50% 25%; pointer-events: none; }
+.rig .lid, .rig .fold { pointer-events: auto; }
+.stage:not(.open) .rig .body { pointer-events: auto; cursor: pointer; }
+.rig { position: absolute; left: 50%; top: 58%; width: 0; height: 0; transform-style: preserve-3d;
+  transform: rotateX(-12deg) rotateY(calc(var(--o, 0) * -42deg)) rotateZ(calc(var(--o, 0) * -2deg)); }
+.rig > *, .lid > * { position: absolute; transform-style: preserve-3d; }
+.face { background-color: var(--case); }
+.body { width: var(--w); height: var(--h); left: calc(var(--w) / -2); top: calc(var(--h) / -2); transform-origin: 50% 100%;
+  transform: translateZ(calc(var(--d) / 2 - 2px)) rotateX(calc(var(--o2, 0) * -28deg)); overflow: hidden; border-radius: 3px 3px 6px 6px; }
+.backp { width: var(--w); height: var(--h); left: calc(var(--w) / -2); top: calc(var(--h) / -2); transform: translateZ(calc(var(--d) / -2)); background-color: var(--case-dk); box-shadow: inset 0 3px 0 var(--case-lt); }
+.bottom { width: var(--w); height: var(--d); left: calc(var(--w) / -2); top: calc(var(--d) / -2); transform: translateY(calc(var(--h) / 2)) rotateX(90deg); background-color: var(--case-dk); }
+/* bočné stienky harmoniky: tvar dopočíta jwc.js */
+.gus { width: calc(var(--d) + var(--h) * .5); height: var(--h); top: calc(var(--h) / -2); left: 0; transform-origin: 0 50%;
+  background: repeating-conic-gradient(from 0deg at var(--d) 100%, var(--kraft) 0 4.5deg, var(--kraft-dk) 4.5deg 9deg);
+  clip-path: polygon(var(--d) 100%, var(--d) 0, var(--d) 0); }
+.wall { width: var(--d); height: var(--h); top: calc(var(--h) / -2); left: 0; transform-origin: 0 50%; background: none !important; pointer-events: none; }
+.wall.l { transform: translate3d(calc(var(--w) / -2 - 1.5px), 0, calc(var(--d) / -2)) rotateY(-90deg); }
+.wall.r { transform: translate3d(calc(var(--w) / 2 + 1.5px), 0, calc(var(--d) / -2)) rotateY(-90deg); }
+.gus.l { transform: translate3d(calc(var(--w) / -2), 0, calc(var(--d) / -2)) rotateY(-90deg); }
+.gus.r { transform: translate3d(calc(var(--w) / 2), 0, calc(var(--d) / -2)) rotateY(-90deg); }
+
+.lid { width: var(--w); height: var(--d); left: calc(var(--w) / -2); top: calc(var(--h) / -2); transform-origin: 50% 0;
+  transform: translateZ(calc(var(--d) / -2)) rotateX(calc(90deg + var(--o, 0) * 112deg)); transform-style: preserve-3d; cursor: grab; touch-action: none; }
+.lid.drag { cursor: grabbing; }
+.lid-top { inset: 0; background-color: var(--case-lt); border-radius: 3px; }
+.lid-flap { left: 0; right: 0; top: 100%; height: calc(var(--h) * .34); transform-origin: 50% 0; transform: rotateX(-90deg); background-color: var(--case-lt); border-radius: 0 0 3px 3px; }
+.handle, .latch { position: absolute; }
+.lid-flap { box-shadow: 0 6px 10px -6px rgba(40,25,15,.35); }
+.handle { left: 37%; width: 26%; bottom: 50%; height: calc(var(--d) * .5); transform-origin: 50% 100%; transform: rotateX(-90deg); border: 6px solid var(--case-dk); border-bottom: 0; border-radius: 12px 12px 0 0; }
+.latch { left: 44.5%; width: 11%; bottom: -16%; height: 44%; background: var(--case-dk); border-radius: 3px; }
+.latch::after { content: ""; position: absolute; left: 25%; right: 25%; top: 30%; height: 22%; background: var(--case); border-radius: 2px; }
+
+.scuff { position: absolute; height: 2px; background: var(--case-lt); border-radius: 2px; opacity: .6; }
+.s1 { left: 18%; top: 52%; width: 22%; transform: rotate(-4deg); }
+.s2 { left: 52%; top: 76%; width: 14%; transform: rotate(3deg); }
+.s3 { left: 30%; top: 86%; width: 9%; }
+.plate { position: absolute; left: 7%; bottom: 8%; font-size: 10px; color: var(--case-lt); }
+
+/* foldre vnútri: žlté, stoja za sebou medzi prednou a zadnou stenou */
+.fan { left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.fold { position: absolute; width: calc(var(--w) * .94); height: calc(var(--h) * .92); left: calc(var(--w) * -.47); top: calc(var(--h) * -.42);
+  transform-origin: 50% 100%; transform: translateZ(var(--z)) translateY(calc(var(--o2, 0) * -1 * (var(--h) * .1 + var(--k) * var(--h) * .045))) rotateX(calc(var(--o2, 0) * var(--lean)));
+  transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .3s; cursor: grab; touch-action: none; }
+.fold .divider, .loose .divider { position: absolute; inset: 15% 0 0 0; background: var(--folder); border-radius: 2px; }
+.fold .tab, .loose .tab { position: absolute; top: 0; height: 16%; left: var(--tx); width: 24%; background: var(--folder); border-radius: 6px 6px 0 0; display: grid; place-items: center;
+  font: 500 10px/1.1 "Plex", monospace; letter-spacing: .04em; text-transform: uppercase; color: #3E2A1E; text-align: center; padding: 0 5px; }
+.fold:hover { filter: brightness(1.05); }
+.stage:not(.open) .fold { pointer-events: none; }
+
+/* nálepka */
+.sticker { position: absolute; display: none; padding: 4px; background: #fff; border-radius: 3px; width: 21%; top: 46%; right: 12%; }
+.v2 .s2v, .v3 .s3v { display: block; }
+.v2 .sticker { background: none; padding: 0; border-radius: 0; width: 14%; top: 44%; right: 15%; transform: rotate(10deg); filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+.v3 .sticker { transform: rotate(7deg); }
+
+.vers { position: absolute; z-index: 30; left: var(--pad); bottom: 22px; display: flex; gap: 18px; }
+.vers span { opacity: .45; }
+.vers a[aria-current] { color: var(--blue); }
+.vers a:hover { opacity: .55; }
+
+/* --- Sketch: fixka a pastelka --- */
+.v2 { --line: #2A1F18; --case: #9A9CA0; --case-lt: #B3B4B7; --case-dk: #75787C; }
+.v2 .case { filter: url(#sketch); }
+.v2 .face, .v2 .fold .divider, .v2 .loose .divider, .v2 .fold .tab, .v2 .loose .tab { background-image: image-set(url("jwc/zrno/zrno1.webp") 2x); }
+.v2 .face { border: 2.5px solid var(--line); }
+.v2 .wall { border-width: 3px; }
+.v3 .wall { border: 2px solid #4A4C50; }
+.v2 .gus { border: 0; background-image: image-set(url("jwc/zrno/zrno1.webp") 2x), repeating-conic-gradient(from 0deg at var(--d) 100%, var(--kraft) 0 4.6deg, var(--line) 4.6deg 5.2deg); }
+.v2 .scuff { background: var(--line); opacity: .55; }
+.v2 .plate { color: var(--line); opacity: .6; }
+.v2 .handle { border-color: var(--line); border-width: 3px; }
+.v2 .latch { background: var(--case-dk); border: 2.5px solid var(--line); }
+.v2 .latch::after { background: var(--line); }
+.v2 .fold .divider, .v2 .loose .divider, .v2 .fold .tab, .v2 .loose .tab { border: 2px solid var(--line); }
+.v2 .fold .tab, .v2 .loose .tab { border-bottom: 0; }
+
+/* --- Cut paper: vystrihnutý papier --- */
+.v3 { --case: #85888C; --case-lt: #9A9DA1; --case-dk: #6C6F73; }
+.v3 .case { filter: drop-shadow(6px 8px 0 rgba(104,67,51,.2)); }
+.v3 .face, .v3 .fold .divider, .v3 .loose .divider, .v3 .fold .tab, .v3 .loose .tab { background-image: image-set(url("jwc/zrno/zrno0.webp") 2x); }
+.v3 .gus { background-image: image-set(url("jwc/zrno/zrno0.webp") 2x), repeating-conic-gradient(from 0deg at var(--d) 100%, var(--kraft) 0 2.6deg, var(--kraft-dk) 2.6deg 5.2deg); }
+.v3 .body { clip-path: polygon(0.6% 1.5%, 33% 0, 71% 1.2%, 99.4% 0.3%, 100% 47%, 99.2% 99%, 58% 100%, 22% 98.8%, 0 100%, 0.8% 52%); border-radius: 0; }
+.v3 .scuff { display: none; }
+.v3 .handle { border-width: 8px; border-radius: 4px 14px 0 0; }
+.v3 .fold .tab, .v3 .loose .tab { border-radius: 2px 9px 0 0; }
+.v3 .plate { color: #C9CBCD; }
+
+@media (prefers-reduced-motion: reduce) { .fold { transition: none; } }
+
+/* kufrík ako cieľ pri vracaní spisu */
+.case.target .body { filter: brightness(1.06); }
+.case.target .fan { transform: translateY(-6px); }
+.fan { transition: transform .3s; }
+.fold.back-in { transform: translateZ(var(--z)) translateY(calc(var(--h) * -.5)) !important; opacity: .4; transition: none; }
+
+/* spis mimo kufríka v 3D: leží na stole, pri ťahaní sa zdvihne */
+.desk { perspective: 1400px; }
+.loose { transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)) rotateZ(var(--rz, 0deg)) scale(var(--s, 1)); transform-origin: 50% 60%;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .3s, opacity .4s, left .45s cubic-bezier(.2,.8,.2,1), top .45s cubic-bezier(.2,.8,.2,1); }
+.loose.drag, .loose.lifting { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+.loose.lifting { transition: none; }
+.loose.drag { box-shadow: 0 40px 50px -24px rgba(50,30,20,.5); }
+
+/* nálepka v Sketch: modrá holografická, obtiahnutá fixkou */
+.v2 .sticker { background: none; padding: 0; border-radius: 0; width: 14%; top: 44%; right: 15%; transform: rotate(10deg);
+  filter: saturate(.85) drop-shadow(1.5px 0 0 var(--line)) drop-shadow(-1.5px 0 0 var(--line)) drop-shadow(0 1.5px 0 var(--line)) drop-shadow(0 -1.5px 0 var(--line)) drop-shadow(0 3px 2px rgba(0,0,0,.2)); }
+
+/* Sketch: aj spisy a otvorený spis */
+.v2 .loose, .v2 .loose .ltab, .v2 .spread, .v2 .label, .v2 .pin { background-image: image-set(url("jwc/zrno/zrno1.webp") 2x); }
+.v2 .loose { border: 2px solid var(--line); filter: url(#sketch-s); }
+.v2 .loose .ltab { border: 2px solid var(--line); border-bottom: 0; top: calc(-9% - 2px); }
+.v2 .loose .ph { outline: 1.5px solid var(--line); }
+.v2 .spread { border: 2.5px solid var(--line); }
+.v2 .label, .v2 .pin { outline: 2px solid var(--line); }
+.v2 .film { outline: 2px solid var(--line); }
+
+/* Cut paper: aj spisy a otvorený spis */
+.v3 .loose, .v3 .loose .ltab, .v3 .spread, .v3 .label, .v3 .pin { background-image: image-set(url("jwc/zrno/zrno0.webp") 2x); }
+.v3 .loose { box-shadow: 5px 6px 0 rgba(104,67,51,.22); clip-path: polygon(0.4% 0.8%, 46% 0, 99.6% 1.2%, 100% 52%, 99.2% 99.4%, 51% 100%, 0 98.8%, 0.8% 47%); }
+.v3 .loose.drag { box-shadow: 10px 14px 0 rgba(104,67,51,.2); }
+.v3 .loose .ltab { display: none; }
+.v3 .spread { box-shadow: 10px 12px 0 rgba(104,67,51,.2); border-radius: 0; }
+.v3 .pin { box-shadow: 4px 5px 0 rgba(104,67,51,.25); }
+
+/* nálepka: celá, len so šmuhami */
+.v2 .sticker { filter: saturate(.85) drop-shadow(1.5px 0 0 var(--line)) drop-shadow(-1.5px 0 0 var(--line)) drop-shadow(0 1.5px 0 var(--line)) drop-shadow(0 -1.5px 0 var(--line)); }
+.v3 .sticker { filter: saturate(.9); }
+.smudge { position: absolute; display: none; pointer-events: none; width: 14%; aspect-ratio: .67; top: 44%; right: 15%; transform: rotate(10deg); mix-blend-mode: multiply; filter: blur(1.4px);
+  background: radial-gradient(ellipse 26% 14% at 34% 63%, rgba(96,72,50,.42), transparent 72%), radial-gradient(ellipse 18% 9% at 64% 30%, rgba(130,96,60,.32), transparent 72%), radial-gradient(ellipse 34% 6% at 52% 84%, rgba(70,70,74,.3), transparent 72%); }
+.v2 .smudge { display: block; }
+
+/* spis pri vyťahovaní: ide hore z kufríka, až potom sa uvoľní */
+.fold.pulling { transition: none; transform: translateZ(var(--z)) translateY(calc(var(--o2, 0) * -1 * (var(--h) * .1 + var(--k) * var(--h) * .045) - var(--pull, 0px))) rotateX(calc(var(--o2, 0) * var(--lean))); }
+.fold.settle { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+
+/* spis mimo kufríka: kým ho držíš, má uhol kufríka; vyrovná sa až po položení */
+.loose { width: min(300px, 36vw); aspect-ratio: 1.42; }
+.loose .ph, .loose .fin, .loose .ink, .loose svg.clip { display: none; }
+.loose .ltab { left: var(--ltx, 8%); width: 30%; height: 13%; top: -12%; display: grid; place-items: center; font: 500 10px/1.1 "Plex", monospace; letter-spacing: .04em; text-transform: uppercase; color: #3E2A1E; text-align: center; padding: 0 5px; }
+.loose .ttl { left: 9%; bottom: 12%; font: 600 20px/1.1 "Satoshi", sans-serif; }
+.v2 .loose .ltab { top: calc(-12% - 2px); }
+.v3 .loose .ltab { display: grid; }
+.v3 .loose { clip-path: none; }
+
+/* vytiahnutý spis vyzerá presne ako v kufríku */
+.loose.fl { width: var(--fw); height: var(--fh); aspect-ratio: auto; background: none !important; border: 0 !important; box-shadow: none !important; clip-path: none !important;
+  filter: drop-shadow(0 12px 14px rgba(50,30,20,.28)); }
+.loose.fl.drag { filter: drop-shadow(0 30px 30px rgba(50,30,20,.35)); }
+.v2 .loose.fl { filter: url(#sketch-s) drop-shadow(0 12px 14px rgba(50,30,20,.28)); }
+.v2 .loose.fl.drag { filter: url(#sketch-s) drop-shadow(0 30px 30px rgba(50,30,20,.35)); }
+
+/* bočná stena: len spodná hrana a zadná hrana, nie celý obdĺžnik */
+.v2 .wall, .v3 .wall { border-top: 0 !important; border-right: 0 !important; }
+.v2 .wall { border-left-width: 4.5px !important; border-bottom-width: 4px !important; }
+.wall.l { transform: translate3d(calc(var(--w) / -2 - 3px), 0, calc(var(--d) / -2)) rotateY(-90deg); }
+.wall.r { transform: translate3d(calc(var(--w) / 2 + 3px), 0, calc(var(--d) / -2)) rotateY(-90deg); }
+
+/* hrany steny kreslí priamo harmonika: sú súčasťou kufríka, bez medzery */
+.wall { display: none !important; }
+.v2 .gus { border-left: 3px solid var(--line) !important; border-bottom: 3px solid var(--line) !important; }
+.v3 .gus { border-left: 2px solid #4A4C50 !important; border-bottom: 2px solid #4A4C50 !important; }
+/* veko je jeden kus: predná chlopňa nadväzuje na vrch bez medzery, len spona je vystúpená */
+.latch { transform: translateZ(.6px); }
+
+/* nápis na veku, písaný fixkou */
+.ask { position: absolute; left: 0; right: 0; top: 0; height: 74%; display: grid; place-items: center; font-family: "Sharpie", cursive; font-weight: 600; font-size: calc(var(--w) * .066); line-height: 1; white-space: nowrap; color: #0047AB; transform: rotate(-.8deg) translateZ(.4px); pointer-events: none; backface-visibility: hidden; }
+
+/* tvar foldra (kreslený v jwc.js → folderArt) */
+.art, .grain { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.art { overflow: visible; }
+.art path, .art rect { stroke: var(--line); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.art .bk { fill: #DDBF7C; }
+.art .fr { fill: #EED79F; }
+.v3 .art path, .v3 .art rect { stroke: rgba(104,67,51,.35); stroke-width: 1px; }
+.grain { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; background-image: image-set(url("jwc/zrno/zrno1.webp") 2x); }
+.v3 .grain { background-image: image-set(url("jwc/zrno/zrno0.webp") 2x); }
+.v2 .fold .tab, .v3 .fold .tab, .v2 .loose .tab, .v3 .loose .tab { background: none; border: 0; border-radius: 0; box-shadow: none; }
+.fold .tab, .loose .tab { font-size: 8.5px; letter-spacing: .02em; padding: 2px 10px 0; box-sizing: border-box; }
+
+
+/* ===== schválený kufrík „Archive of why“, obaly spisov A (22. 12.) ===== */
+.case { --w: min(500px, 39vw, 62vh); left: 31%; }
+.hint { left: 31%; bottom: 9vh; }
+.closeall { right: auto; left: 31%; bottom: 9vh; transform: translateX(-50%); }
+.cart { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
+.cart text { stroke: none; fill: #241A13; font-family: "Plex", monospace; }
+.cart .big text { font-size: 116px; letter-spacing: -.02em; }
+.cart .sm text { font-size: 22px; font-weight: 500; }
+.v2 .case { filter: url(#sketch-c); }
+.v2 .loose.fl { filter: url(#sketch-c) drop-shadow(0 12px 14px rgba(50,30,20,.28)); }
+.v2 .loose.fl.drag { filter: url(#sketch-c) drop-shadow(0 30px 30px rgba(50,30,20,.35)); }
+.v2 .handle { border: 0; left: 30.75%; width: 38.5%; height: calc(var(--w) * .139); }
+.handle svg { width: 100%; height: 100%; display: block; overflow: visible; stroke: var(--line); stroke-width: 5; stroke-linejoin: round; }
+.stk { position: absolute; width: 13.4%; top: 43.5%; right: 6.4%; transform: rotate(10deg);
+  filter: saturate(.8) drop-shadow(1.3px 0 0 var(--line)) drop-shadow(-1.3px 0 0 var(--line)) drop-shadow(0 1.3px 0 var(--line)) drop-shadow(0 -1.3px 0 var(--line)); }
+.stk img { display: block; width: 100%; }
+.stk svg { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: url(jwc/foto/sticker-holo.png) 0 0 / 100% 100% no-repeat; mask: url(jwc/foto/sticker-holo.png) 0 0 / 100% 100% no-repeat; }
+.art .ln { fill: none; }
+.art .thick { stroke-width: 3.5px; }
+.art text { stroke: none; fill: #241A13; font-family: "Plex", monospace; font-weight: 400; }
+.art .sm { font-size: 24px; font-weight: 500; }
+.fold .tab, .loose .tab { font-size: clamp(8px, calc(var(--w, 500px) * .0185), 9.5px); }
+/* myš chytá len nakreslený tvar spisu, nie priehľadný obdĺžnik okolo */
+.rig .fold, .fold .tab { pointer-events: none; }
+.stage.open .fold .art .bk, .stage.open .fold .art .fr { pointer-events: auto; }
+.stage { -webkit-user-select: none; user-select: none; }
+.stage:not(.open) .closeall { opacity: 0 !important; }
+
+@media (max-width: 760px) { .nav .jwc { top: 50px; } }

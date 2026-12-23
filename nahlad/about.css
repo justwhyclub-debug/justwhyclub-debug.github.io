@@ -1,0 +1,31 @@
+/* About: zvolené rozloženie 2 (body.r2); všetky tri sú v about.v2.*. Farby a písma sú z acko.css. */
+.ab .nav { background: var(--bg); }
+.about { padding: 15vh var(--pad) 10vh; }
+.about h1, .about h2, .about ul { margin: 0; padding: 0; list-style: none; }
+.about h2 { font: inherit; margin-bottom: 14px; }
+.about .ph { display: block; width: 100%; height: auto; }
+.about .lead { font-family: "Satoshi", sans-serif; font-weight: 700; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+.about .txt { font: 400 clamp(16px, 1.2vw, 19px)/1.5 "Satoshi", sans-serif; }
+.about .txt p { margin: 0 0 1.1em; max-width: 62ch; text-wrap: pretty; }
+.about li { line-height: 1.6; }
+.about li a { transition: opacity .2s; } .about li a:hover { opacity: .55; }
+
+/* .big drží nadpis a text spolu; v 1 a 2 sa správa, akoby nebol */
+.r2 .big { display: contents; }
+
+.about .sv li { line-height: 1.3; margin-bottom: 7px; text-wrap: balance; }   /* dlhšie názvy sa lámu do dvoch riadkov */
+
+/* 2: prvá veta obrovská cez celú šírku, pod ňou zoznamy, text a malý portrét */
+.r2 .about { display: grid; grid-template-rows: auto 1fr; grid-template-columns: 2fr 1.9fr 1.9fr 4.4fr 2.9fr; gap: 9vh clamp(20px, 2.8vw, 48px); align-items: start; }
+.r2 .lead { grid-column: 1 / 5; grid-row: 1; font-size: clamp(30px, 3.7vw, 68px); line-height: 1; letter-spacing: -.035em; text-transform: uppercase; }
+.r2 .sv, .r2 .cl, .r2 .ct, .r2 .txt { grid-row: 2; }
+.r2 .sv { grid-column: 1; } .r2 .cl { grid-column: 2; } .r2 .ct { grid-column: 3; } .r2 .txt { grid-column: 4; } .r2 .ph { grid-column: 5; grid-row: 1 / 3; margin-top: .7vw; }   /* horný okraj fotky = vrch písmen úvodnej vety */
+
+.about .txt p:last-child { margin-bottom: 0; }
+
+@media (max-width: 760px) {
+  .ab .about { display: flex; flex-direction: column; gap: 36px; padding-top: 112px; padding-bottom: 56px; }
+  .ab .about .big { display: contents; } .ab .about .ph { margin: 0; } .r2 .about .lead { order: -1; }
+  .ab .about .lead { margin: 0; } .r2 .about .lead { font-size: 29px; }
+  .ab .about .txt { order: 1; } .ab .about .sv { order: 2; } .ab .about .cl { order: 3; } .ab .about .ct { order: 4; }
+}

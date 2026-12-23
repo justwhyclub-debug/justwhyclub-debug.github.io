@@ -1,0 +1,19 @@
+/* Vizitka: vyskočí po kliknutí na Contact v menu. Klik vedľa alebo Esc ju zavrie. */
+.viz { border: 0; padding: 0; margin: auto; background: none; overflow: visible; color: #684333; max-width: none; max-height: none; }
+.viz::backdrop { background: rgba(42, 25, 18, .72); }
+.viz[open] { animation: viz-in .5s cubic-bezier(.2, 1.35, .4, 1) both; }
+.viz[open]::backdrop { animation: viz-bg .3s ease both; }
+.viz.out { animation: viz-out .2s ease-in both; }
+.viz.out::backdrop { animation: viz-bg .2s ease reverse both; }
+@keyframes viz-in { from { opacity: 0; transform: translateY(70px) rotate(5deg) scale(.86); } }
+@keyframes viz-out { to { opacity: 0; transform: translateY(40px) rotate(2deg) scale(.94); } }
+@keyframes viz-bg { from { opacity: 0; } }
+
+.viz-c { box-sizing: border-box; width: min(560px, 90vw); aspect-ratio: 85 / 55; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 5vw, 34px); background: #F3EFE6; box-shadow: 0 24px 60px rgba(20, 10, 5, .4); }
+.viz h2 { margin: 0; font: 400 clamp(30px, 8vw, 52px)/.9 "Barriecito", sans-serif; letter-spacing: 0; text-transform: uppercase; }
+.viz ul { list-style: none; margin: 0; padding: 0; font: 500 clamp(12px, 3.3vw, 14px)/1.65 "Plex", monospace; letter-spacing: .01em; }
+.viz a { color: inherit; text-decoration: none; transition: opacity .2s; }
+.viz a:hover { opacity: .55; }
+.viz a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .viz, .viz::backdrop { animation: none !important; } }

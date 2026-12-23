@@ -1,0 +1,28 @@
+/* Vizitka na každej stránke: stačí načítať vizitka.css a vizitka.js. Otvára ju každý odkaz na #contact. */
+(function () {
+  var d = document.createElement("dialog");
+  d.className = "viz"; d.setAttribute("aria-label", "Contact");
+  d.innerHTML =
+    '<div class="viz-c">' +
+    '<h2>Peter<br>Hlinka</h2><ul>' +
+    '<li><a href="mailto:petohli@gmail.com">petohli@gmail.com</a></li>' +
+    '<li><a href="tel:+436702048054">AT +43 670 2048054</a></li>' +
+    '<li><a href="tel:+421908277386">SK +421 908 277 386</a></li>' +
+    '<li><a href="https://instagram.com/petohli" target="_blank" rel="noopener">Instagram @petohli</a></li>' +
+    '</ul></div>';
+  document.body.appendChild(d);
+
+  function close() {
+    if (!d.open || d.classList.contains("out")) return;
+    d.classList.add("out");
+    setTimeout(function () { d.classList.remove("out"); d.close(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 190);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="#contact"]');
+    if (a) { e.preventDefault(); if (!d.open) d.showModal(); return; }
+    if (e.target === d) close();   /* klik do tmavej plochy */
+  });
+  d.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
+  if (location.hash === "#contact") d.showModal();
+
+})();

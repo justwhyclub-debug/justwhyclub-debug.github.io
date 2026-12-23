@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Peter Hlinka</title>
+<meta name="description" content="Peter Hlinka is a curious photographer and filmmaker based between Innsbruck, the Netherlands and Slovakia, working worldwide.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="acko.css?b=12">
+<link rel="stylesheet" href="about.css?b=12">
+<link rel="stylesheet" href="vizitka.css?b=3">
+</head>
+<body class="ab r2">
+
+<header class="nav show mono" id="nav">
+  <a class="me" href="index.html">Peter Hlinka</a>
+  <a class="jwc" href="just-why-club.html" aria-label="Just Why Club"><span class="walker" id="walker"></span></a>
+  <nav><a href="index.html#work">Work</a><a href="index.html#zines">Zines</a><a href="about.html" aria-current="page">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main class="about">
+  <img class="ph" src="foto/peter-about.jpg" width="876" height="1096" alt="Black and white portrait of Peter Hlinka, smiling, in a cap and a knitted sweater">
+  <div class="big"><h1 class="lead">Peter is a curious photographer and filmmaker based between Innsbruck, the Netherlands and Slovakia, working worldwide.</h1>
+  <div class="txt">
+    <p>His work exists in the space of documentary observation, focused on precisely telling authentic stories. His background in mountains and sport lets him adapt and work in harsh, remote environments.</p>
+    <p>With a foundation in journalism and marketing, and experience with creative agencies, he understands the full creative process from concept to execution. He enjoys collaborating in different roles and has a strong passion for print.</p>
+  </div></div>
+  <section class="sv mono"><h2 class="sub">Services</h2><ul><li>Photography (editorial, outdoor, sport)</li><li>Documentary and brand films</li><li>BTS stills and video</li><li>Camera assistant, 2nd AC</li><li>Location scouting in the Alps</li><li>Print and publications</li></ul></section>
+  <section class="cl mono"><h2 class="sub">Selected clients</h2><ul><li>Arc'teryx</li><li>Aluume</li><li>Red Bull</li><li>Budvar</li><li>Hanwag</li><li>GEO Magazine</li><li>Our Place Magazine</li><li>Hikemates</li><li>Alpha Industries</li><li>Snipes</li><li>Abraka</li></ul></section>
+  <section class="ct mono" id="contact"><h2 class="sub">Contact</h2><ul>
+    <li><a href="mailto:petohli@gmail.com">petohli@gmail.com</a></li>
+    <li><a href="tel:+436702048054">+43 670 2048054</a></li>
+    <li><a href="https://instagram.com/petohli">Instagram</a></li>
+    <li><a href="https://www.linkedin.com/in/peter-hlinka-972905135/">LinkedIn</a></li>
+  </ul></section>
+</main>
+
+<script>
+/* Mr. Why v menu chodí na mieste, keď sa scrolluje.
+   12 snímok = jeden celý krok; scroll pridá kroky a tie sa prehrajú plynulo, bez preskakovania */
+(function () {
+  var w = document.getElementById("walker"); if (!w) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var N = 12, PX = 9, MS = 42, shown = 0, todo = 0, acc = 0, lastY = scrollY, timer = 0;
+  function draw() { w.style.backgroundPosition = ((shown % N) * 100 / (N - 1)) + "% 0"; }
+  function tick() { shown++; todo--; draw(); timer = todo > 0 ? setTimeout(tick, MS) : 0; }
+  addEventListener("scroll", function () {
+    acc += Math.abs(scrollY - lastY); lastY = scrollY;
+    var n = Math.floor(acc / PX); if (!n) return;
+    acc -= n * PX; todo = Math.min(todo + n, N);
+    if (!timer) tick();
+  }, { passive: true });
+  draw();
+})();
+</script>
+<script src="vizitka.js?b=3"></script>
+</body></html>

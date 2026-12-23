@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peter Hlinka · Film, photo, zines</title>
+<meta name="description" content="Peter Hlinka, filmmaker and photographer from the Slovak mountains, based in Innsbruck.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="acko.css?b=30">
+<link rel="stylesheet" href="vizitka.css?b=3">
+</head>
+<body>
+
+<header class="nav show mono" id="nav">
+  <a class="me" href="#">Peter Hlinka</a>
+  <a class="jwc" href="just-why-club.html" aria-label="Just Why Club"><span class="walker" id="walker"></span></a>
+  <nav><a href="#work">Work</a><a href="#zines">Zines</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="seq" data-seq>
+  <div class="stick">
+    <div class="frame">
+      <canvas aria-label="Moments from the Just Why Club showreel, played by scrolling"></canvas>
+      <p class="end"><span class="line">Telling stories through film, photography and print</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="manifest">
+  <h2 class="disp a">Interdisciplinary filmmaker and photographer from the Slovak mountains</h2>
+  <p class="mono mid">Film · Photo · Print</p>
+  <p class="disp b">Based in the Alps, looking for stories worldwide</p>
+</section>
+
+<section class="work" id="work">
+  <p class="mono sub">Selected work</p>
+  <div class="work-grid">
+    <ul class="wl" id="wl"></ul>
+    <div class="wv" id="wv"></div>
+  </div>
+</section>
+
+<div class="pw" id="pw" aria-hidden="true">
+  <div class="pwin" role="dialog" aria-modal="true" aria-labelledby="pwT">
+    <h3 class="disp pwh" id="pwT"></h3>
+    <div class="pwl">
+      <p class="pwx" id="pwX"></p>
+      <dl class="mono pwr"><dt>Type</dt><dd id="pwW"></dd><dt id="pwRt">Role</dt><dd id="pwR"></dd><dt id="pwLt">More</dt><dd id="pwLd"><a id="pwL" target="_blank" rel="noopener"></a></dd></dl>
+      <nav class="pwn mono" id="pwN" aria-label="Other projects"></nav>
+    </div>
+    <div class="pwi" id="pwI"></div>
+    <div class="pwt" id="pwTh"></div>
+  </div>
+</div>
+
+<section class="zines" id="zines">
+  <div class="zines-head"><h2 class="disp">Zines</h2><p class="mono sub">Some stories need paper. I print them in small runs, by hand.</p></div>
+  <div data-zin data-base="ziny/" data-mail="petohli@gmail.com"></div>
+</section>
+
+<footer class="contact mono">
+  <p><span class="sub">Selected clients</span><br>Arc'teryx · Aluume · Red Bull · Budvar · Hanwag · GEO Magazine · Our Place Magazine · Hikemates · Alpha Industries · Snipes · Abraka</p>
+  <a href="#contact">Contact</a>
+</footer>
+
+<script src="sekvencia.js" data-base="seq4/" data-ext=".webp" data-frames="242"></script>
+<script src="projekty-data.js?b=44"></script>
+<script src="zin.js?v=12"></script>
+<script>
+(function () {
+  /* menu: ukáže sa, keď záber naplní obrazovku */
+  var nav = document.getElementById("nav"), seq = document.querySelector(".seq");
+  function navState() {
+    var r = seq.getBoundingClientRect(), total = seq.offsetHeight - innerHeight, p = -r.top / total;
+    nav.classList.toggle("on-video", p > .72 && r.bottom > 40);
+  }
+  addEventListener("scroll", navState, { passive: true }); navState();
+
+  /* work: kurzor mení projekt; klik otvorí okienko nad stránkou */
+  var wl = document.getElementById("wl"), wv = document.getElementById("wv"), act = -1;
+  function swap(box, src, alt, keep) {
+    var f = document.createElement("figure"); f.innerHTML = '<img src="' + src + '" alt="' + alt + '">';
+    /* málo pixelov = menšie zobrazenie, aby fotka pôsobila ostrejšie */
+    var im = f.firstChild, fit = function () { var m = Math.max(im.naturalWidth, im.naturalHeight); if (m) f.style.setProperty("--fit", m < 900 ? "76%" : m < 1100 ? "88%" : "100%"); };
+    if (im.complete) fit(); im.addEventListener("load", fit);
+    [].forEach.call(box.children, function (o) { o.classList.remove("on"); });
+    box.appendChild(f); requestAnimationFrame(function () { if (f === box.lastElementChild) f.classList.add("on"); });
+    while (box.children.length > (keep || 2)) box.removeChild(box.firstChild);
+  }
+  PROJECTS.forEach(function (p, i) {
+    var li = document.createElement("li"); li.innerHTML = '<button>' + p.name + '</button>';
+    li.addEventListener("mouseenter", function () { show(i); });
+    li.addEventListener("focusin", function () { show(i); });
+    li.addEventListener("click", function () { openP(i); });
+    wl.appendChild(li);
+  });
+  var lis = [].slice.call(wl.children);
+  function show(i) {
+    if (i === act) return; act = i;
+    lis.forEach(function (l, j) { l.classList.toggle("on", j === i); });
+    swap(wv, PROJECTS[i].img, PROJECTS[i].name);
+  }
+  show(0);
+  wv.addEventListener("click", function () { openP(act); });
+
+  var pw = document.getElementById("pw"), pwI = document.getElementById("pwI"), pwTh = document.getElementById("pwTh"), pwN = document.getElementById("pwN"), cur = -1, ph = -1;
+  pwN.innerHTML = PROJECTS.map(function (p, i) { return '<button data-i="' + i + '">' + p.name + '</button>'; }).join("");
+  [].forEach.call(pwN.children, function (b) { b.addEventListener("click", function () { fill(+b.dataset.i); }); });
+  function photos(p) { return p.more || [p.img]; }
+  function fill(i) {
+    var p = PROJECTS[i]; cur = i; ph = -1; show(i);
+    document.getElementById("pwT").textContent = p.name;
+    document.getElementById("pwW").textContent = p.what;
+    document.getElementById("pwX").textContent = p.text || "";
+    document.getElementById("pwR").textContent = p.role || ""; document.getElementById("pwRt").hidden = !p.role;
+    var L = document.getElementById("pwL"); document.getElementById("pwLt").hidden = document.getElementById("pwLd").hidden = !p.link;
+    if (p.link) { L.textContent = p.link[0]; L.href = p.link[1]; }
+    var ps = photos(p);
+    pwTh.innerHTML = ps.length > 1 ? ps.map(function (s, k) { return '<button aria-label="Photo ' + (k + 1) + '"><img src="' + s + '" alt=""></button>'; }).join("") : "";
+    [].forEach.call(pwTh.children, function (b, k) {
+      b.addEventListener("mouseenter", function () { if (!pwI.querySelector("iframe, video")) pick(k); });  /* keď hrá film, fotku prepne až klik */
+      b.addEventListener("click", function () { pick(k); });
+      b.addEventListener("focus", function () { if (!pwI.querySelector("iframe, video")) pick(k); });
+    });
+    [].forEach.call(pwN.children, function (b, k) { b.classList.toggle("on", k === i); });
+    pwI.innerHTML = ""; pick(0);
+  }
+  function pick(k) {
+    if (k === ph) return; ph = k;
+    [].forEach.call(pwI.querySelectorAll("video, iframe"), function (v) { v.remove(); });   /* prepnutie fotky zastaví film */
+    var p = PROJECTS[cur]; swap(pwI, photos(p)[k], p.name + " " + (k + 1));
+    /* pri filmoch je prvý záber zároveň tlačidlo na spustenie filmu */
+    if (k === 0 && (p.video || p.clip)) {
+      var f = pwI.lastChild, b = document.createElement("button");
+      b.className = "play"; b.innerHTML = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span>' + (p.play || (p.embed === false ? "Watch the full film on YouTube" : "Watch the full film")) + "</span>"; f.classList.add("film"); f.appendChild(b);
+      var im = f.querySelector("img"), place = function () {
+        f.style.setProperty("--l", im.offsetLeft + "px"); f.style.setProperty("--t", im.offsetTop + "px");
+        f.style.setProperty("--w", im.offsetWidth + "px"); f.style.setProperty("--h", im.offsetHeight + "px");
+      };
+      if (im.complete) place(); im.addEventListener("load", place); new ResizeObserver(place).observe(im);
+      f.addEventListener("click", function () {
+        if (p.clip) {   /* vlastné video zo súboru */
+          f.innerHTML = '<video src="' + p.clip + '" controls autoplay playsinline></video>'; f.classList.remove("film"); return;
+        }
+        if (p.embed === false) { window.open(p.video, "_blank", "noopener"); return; }
+        var id = p.video.match(/(?:v=|youtu\.be\/)([\w-]{11})/)[1];
+        f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + p.name + '" allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      }, { once: p.embed !== false });
+    }
+    [].forEach.call(pwTh.children, function (b, j) { b.classList.toggle("on", j === k); });
+  }
+  function openP(i) {
+    fill(i); pw.classList.add("open"); pw.setAttribute("aria-hidden", "false");
+    document.documentElement.style.overflow = "hidden";
+  }
+  function closeP() {
+    pw.classList.remove("open"); pw.setAttribute("aria-hidden", "true"); pwI.innerHTML = "";   /* zastaví film */
+    document.documentElement.style.overflow = "";
+  }
+  /* klik mimo okienka ho zavrie */
+  pw.addEventListener("click", function (e) { if (e.target === pw) closeP(); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && pw.classList.contains("open")) closeP(); });
+})();
+</script>
+<script>
+/* Mr. Why v menu chodí na mieste, keď sa scrolluje.
+   12 snímok = jeden celý krok; scroll pridá kroky a tie sa prehrajú plynulo, bez preskakovania */
+(function () {
+  var w = document.getElementById("walker"); if (!w) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var N = 12, PX = 9, MS = 42, shown = 0, todo = 0, acc = 0, lastY = scrollY, timer = 0;
+  function draw() { w.style.backgroundPosition = ((shown % N) * 100 / (N - 1)) + "% 0"; }
+  function tick() { shown++; todo--; draw(); timer = todo > 0 ? setTimeout(tick, MS) : 0; }
+  addEventListener("scroll", function () {
+    acc += Math.abs(scrollY - lastY); lastY = scrollY;
+    var n = Math.floor(acc / PX); if (!n) return;
+    acc -= n * PX; todo = Math.min(todo + n, N);
+    if (!timer) tick();
+  }, { passive: true });
+  draw();
+})();
+</script>
+<script src="vizitka.js?b=3"></script>
+</body></html>
