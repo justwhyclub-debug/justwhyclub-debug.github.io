@@ -135,7 +135,7 @@
       if (!st || e.pointerId !== st.id) return;
       if (e.pointerType === "mouse" && e.buttons === 0) { up(e); return; } /* tlačidlo bolo pustené mimo okna */
       st.moved = Math.max(st.moved, Math.hypot(e.clientX - st.x, e.clientY - st.y));
-      if (st.loose) { place(st.loose, e.clientX - st.loose._gx, e.clientY - st.loose._gy); hover(e.clientX, e.clientY); return; }
+      if (st.loose) { place(st.loose, e.clientX - st.loose._gx, e.clientY - st.loose._gy); return; }
       /* najprv spis vychádza z kufríka hore; s odporom, aby to trvalo */
       var up = Math.max(0, st.y - e.clientY), pull = up * .8;
       f.style.setProperty("--pull", pull + "px");
@@ -147,15 +147,16 @@
     }
     function up(e) {
       if (!st || e.pointerId !== st.id) return; end(); var l = st.loose, s = st; st = null;
+      /* spis sa otvorí vždy, nech ho človek pustí kdekoľvek a akokoľvek nízko; späť ide len tlačidlom */
       if (!l) {
-        f.classList.remove("pulling"); f.classList.add("settle"); f.style.setProperty("--pull", "0px");
-        if (s.moved < 8) { var q = f.querySelector(".tab").getBoundingClientRect(), n = makeLoose(+f.dataset.i, q.left + q.width / 2, q.top + q.height / 2); f.style.visibility = "hidden"; n.offsetWidth; toTable(n); }
-        return;
+        var q = f.querySelector(".tab").getBoundingClientRect(); l = makeLoose(+f.dataset.i, q.left + q.width / 2, q.top + q.height / 2);
+        f.classList.remove("pulling"); f.style.setProperty("--pull", "0px"); f.style.visibility = "hidden"; l.offsetWidth;
       }
-      l.classList.remove("drag"); drop(l, e.clientX, e.clientY);
+      toTable(l);
     }
     function cancel(e) {
-      if (!st || (e.pointerId !== undefined && e.pointerId !== st.id)) return; end(); var l = st.loose; st = null; cs.classList.remove("target");
+      if (e.type === "pointercancel" && st && e.pointerId === st.id && (st.loose || st.moved > 20)) { up(e); return; } /* telefón prerušil ťahanie: spis sa aj tak otvorí */
+      if (!st || (e.pointerId !== undefined && e.pointerId !== st.id)) return; end(); var l = st.loose; st = null;
       f.classList.remove("pulling"); f.classList.add("settle"); f.style.setProperty("--pull", "0px"); if (l) putBack(l);
     }
   }
@@ -176,17 +177,6 @@
     return l;
   }
   function place(l, x, y) { l.style.left = (x - l.offsetWidth / 2) + "px"; l.style.top = (y - l.offsetHeight / 2) + "px"; }
-  function caseRect() {
-    var r = cs.querySelector(".body").getBoundingClientRect(), t = folds[0].getBoundingClientRect();
-    return { left: r.left - 20, right: r.right + 20, top: Math.min(r.top, t.top) - 20, bottom: r.bottom };
-  }
-  function overCase(x, y) { var r = caseRect(); return x > r.left && x < r.right && y > r.top && y < r.bottom; }
-  function hover(x, y) { cs.classList.toggle("target", stage.classList.contains("open") && overCase(x, y)); }
-  function drop(l, x, y) {
-    cs.classList.remove("target");
-    if (overCase(x, y) && stage.classList.contains("open")) { putBack(l); return; }
-    toTable(l);
-  }
   /* spis sa položí na stolík pred sedačkou a pohľad sa presunie nad jeho dosku */
   function toTable(l) {
     var R = window.JWC_room, c = R.pt(R.center[0], R.center[1]);
@@ -211,7 +201,8 @@
   /* zavrieť archív: foldre späť, veko dole */
   document.getElementById("closeall").addEventListener("click", closeArchive);
   window.JWC_case = { reset: function () { closeDos(); closeArchive(); }, fit: function () { setO(o); } };
-  stage.addEventListener("click", function (e) { if (e.target === stage && !Object.keys(loose).length) window.JWC_home(); }); /* odchod späť do miestnosti */
+  var dn = null; stage.addEventListener("pointerdown", function (e) { dn = [e.clientX, e.clientY]; });
+  stage.addEventListener("click", function (e) { if (dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 8) return; /* ťahanie vedľa spisu nie je odchod */ if (e.target === stage && !Object.keys(loose).length) window.JWC_home(); }); /* odchod späť do miestnosti */
 
   /* otvorený spis na stolíku: text v spise, fotky pripnuté sponkou. Fotku vytiahneš spod sponky a položíš
      kdekoľvek na stôl; ťuknutím sa zväčší. */
