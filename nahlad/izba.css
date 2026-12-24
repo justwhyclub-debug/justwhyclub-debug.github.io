@@ -118,3 +118,4 @@ html, body { height: 100%; overflow: hidden; }
 @media (max-width: 760px) and (max-height: 700px) { .spread, .dos.open .spread { top: 18px; max-height: 68%; } .pg { padding: 12px 16px 14px; } .left { gap: 8px; } .label { padding: 9px 14px; } .label h2 { font-size: 20px; } .meta { font-size: 11px; } .txt { font-size: 14px; } .film { padding: 9px 12px; } .pencil { font-size: 18px; bottom: 16px; } }
 @media (prefers-reduced-motion: reduce) { #rm, #rm img, #dim, .tip, .stage, #kino, #back, .pin, .loose { transition-duration: .01s !important; transition-delay: 0s !important; } }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@media (max-width: 380px) { .nav nav { gap: 10px; } .nav nav a { font-size: 11px; } }
