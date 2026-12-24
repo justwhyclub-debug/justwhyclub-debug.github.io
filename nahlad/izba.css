@@ -46,9 +46,11 @@ html, body { height: 100%; overflow: hidden; }
 #plb { padding: 0 8px 8px; } #plb iframe { display: block; border: 0; }
 #pls { position: fixed; right: var(--pad); bottom: 20px; z-index: 40; min-height: 0; padding: 9px 13px; background: #F4EFE3; border: 2px solid #17120e; font: 500 13px/1.2 "Plex", monospace; letter-spacing: .04em; visibility: hidden; }
 .away #pl.on { visibility: hidden; opacity: 0; } .away.music #pls { visibility: visible; }
+.plmin #pl.on { visibility: hidden; opacity: 0; } .plmin.music #pls { visibility: visible; }
 #pl button:focus-visible, #pls:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 @media (hover: hover) { #pl button:hover, #pls:hover { background: var(--blue); color: #F4EFE3; } }
-@media (max-width: 760px) { #pl { left: 16px; right: 16px; bottom: 76px; width: auto; } #pls { right: 16px; } }
+@media (max-width: 760px) { #pl { left: 16px; right: 16px; bottom: 76px; width: auto; } #pls { right: 16px; min-height: 44px; } body:not(.away) #pls { right: auto; left: 50%; transform: translateX(-50%); } }
+@media (max-height: 500px) and (min-width: 761px) { #h-gramo .tip { top: 122%; } } /* telefón na šírku: nápovedy sa neprekrývajú */
 @media (prefers-reduced-motion: reduce) { #h-gramo .rec { animation: none; } #h-gramo .ar, #pl { transition-duration: .01s !important; } }
 #sign { display: none; }
 
