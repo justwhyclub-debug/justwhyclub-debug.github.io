@@ -1,0 +1,44 @@
+/* Krabica so žrebovaním, 27. 12. 2026 až 2. 1. 2027. Skript krabica.js */
+#h-dbx { left: 996px; top: 588px; width: 88px; height: 86px; }
+#h-dbx svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: transform .3s var(--ease); }
+#h-dbx .tip { top: -5px; transform: translate(-50%, -100%) scale(calc(1 / var(--k, 1))); transform-origin: 50% 100%; }
+@media (hover: hover) { #h-dbx:hover svg { transform: translateY(-4px) rotate(-1.5deg); } }
+#dbx { background: rgba(23, 17, 14, .86); color: #F4EFE3; font: 500 15px/1.5 "Plex", monospace; }
+#dbx [hidden] { display: none !important; }
+.dxq { position: relative; display: grid; grid-template-columns: auto minmax(0, 360px); align-items: center; gap: 56px; padding: 28px 20px 84px; }
+.dxt { position: relative; width: min(330px, 38vw, (100dvh - 130px) * .56); aspect-ratio: 432 / 772; container-type: inline-size; perspective: 1600px; }
+.dxt .dxi { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.5, 0, .2, 1); }
+.dxt .dxd { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; } .dxt .dxd img, .dxt .dxd svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .dxt .dxb { transform: rotateY(180deg); }
+.e2 .dxt .dxi, .e3 .dxt .dxi, .e4 .dxt .dxi { transform: rotateY(180deg); }
+.dxt textarea { position: absolute; left: 8.6%; top: 34.6%; width: 83%; height: 36.6%; padding: 0; border: 0; border-radius: 0; background: none; color: #0047AB; font: 600 8.6cqw/12.96cqw "Sharpie", cursive; resize: none; overflow: hidden; }
+.dxt ::placeholder { color: #0047AB; opacity: .45; } .e3 .dxt textarea, .e4 .dxt textarea { pointer-events: none; }
+#dbx h2 { font: 600 44px/1 "Sharpie", cursive; margin-bottom: 10px; }
+#dbx label { display: block; margin-top: 16px; font-size: 13px; line-height: 1.3; text-transform: uppercase; }
+#dbx label input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 9px 12px; border: 2px solid #17120e; border-radius: 0; background: #F4EFE3; color: #0047AB; font: 500 19px/1.2 "Plex", monospace; }
+#dbx .ck { display: flex; align-items: center; gap: 11px; min-height: 44px; text-transform: none; font-size: 14px; cursor: pointer; } #dbx .ck input { flex: none; width: 21px; height: 21px; margin: 0; accent-color: #0047AB; }
+#dbx .ck input:focus-visible, #dbx summary:focus-visible { outline: 3px solid #EFC75A; outline-offset: 3px; } #dbx label :focus-visible { box-shadow: 0 0 0 3px #EFC75A; }
+#dbx .go { margin-top: 18px; } #dbx .dxl { margin: 18px 0 0 14px; padding: 12px 0; min-height: 44px; border: 0; background: none; color: #F4EFE3; font: 500 14px/1.2 "Plex", monospace; text-transform: uppercase; cursor: pointer; }
+#dbx .st { margin-top: 12px; color: #EFC75A; } #dbx .st:empty { display: none; }
+#dbx summary { min-height: 44px; display: flex; align-items: center; margin-top: 12px; color: #EFC75A; cursor: pointer; list-style: none; text-transform: uppercase; font-size: 13px; } #dbx summary::-webkit-details-marker { display: none; }
+#dbx details p { font-size: 14px; margin-bottom: 10px; } #dbx a { color: #EFC75A; }
+/* tretí krok: lístok do krabice */
+.bxw { position: relative; width: min(400px, 78vw, (100dvh - 90px) * .62); } .bxw svg { display: block; width: 100%; height: auto; overflow: visible; }
+.e3, .e4 { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 22px; } .e3 .dxt, .e4 .dxt { width: min(200px, 44vw, (100dvh - 110px) * .27); z-index: 3; }
+.e3 .dxt { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(-5deg); transition: transform .45s cubic-bezier(.2, .8, .2, 1); } .e3 .dxt.drag { cursor: grabbing; transition: none; } .e3 .dxt:focus-visible { outline: 3px solid #EFC75A; outline-offset: 5px; }
+.e3 .dxt.go2 { transform: translate(var(--tx), var(--ty)) rotate(0) scale(.8); transition: transform .4s cubic-bezier(.4, 0, .2, 1); } .e3 .dxt.dn { transform: translate(var(--tx), calc(var(--ty) + 70%)) scale(.8); clip-path: inset(-5% -5% 100% -5%); transition: transform .6s ease-in, clip-path .6s ease-in; }
+.e4 .dxt { display: none; } .e3 .dxf, .e4 .dxf { order: 3; text-align: center; } .e3 .hp3 { color: #F4EFE3; } .e4 .bxw { width: min(320px, 70vw, (100dvh - 90px) * .5); }
+.dxo { display: grid; justify-items: center; gap: 12px; text-align: center; max-width: 480px; }
+@media (max-width: 760px) {
+  .dxq { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; padding: 18px 20px 84px; width: 100%; box-sizing: border-box; } .dxf { width: 100%; max-width: 380px; }
+  .e1 .dxt { width: min(118px, 17dvh); } .e2 .dxt { width: min(300px, 80vw, (100dvh - 200px) * .56); min-width: 230px; } #dbx h2 { font-size: 36px; } #dbx label { margin-top: 11px; }
+  .dxq.e3, .dxq.e4 { gap: 16px; }
+}
+@media (max-height: 500px) and (min-width: 761px) { .e1 .dxt, .e2 .dxt { width: 230px; } }
+@media (prefers-reduced-motion: reduce) { .dxt, .dxt .dxi { transition-duration: .01s !important; } }
+/* nápoveda pri krabici: na telefóne sa nesmie orezať ani prekryť pokladňu */
+@media (max-width: 760px) { #h-dbx .tip { transform: translate(-74%, -100%) scale(calc(1 / var(--k, 1))); transform-origin: 74% 100%; } }
+@media (max-height: 500px) and (min-width: 761px) { #h-dbx .tip { opacity: 0; } }
+/* telefón: tlačidlo späť je pod formulárom, nech nezakrýva políčka */
+@media (max-width: 760px), (max-height: 500px) { #dbx:has(.e1) .obk, #dbx:has(.e2) .obk { position: static; justify-self: start; margin: 0 0 24px 20px; } .dxq.e1, .dxq.e2 { padding-bottom: 20px; } .f3 { font-size: 14px; } .dxq.e3 { padding-bottom: 70px; } }
+@media (max-width: 760px) { .f2 .ck { margin-top: 8px; } }
+@media (max-height: 500px) and (min-width: 761px) { .dxq.e3 { padding: 10px 20px; gap: 8px; } .e3 .bxw { width: min(230px, (100dvh - 90px) * .62); } }

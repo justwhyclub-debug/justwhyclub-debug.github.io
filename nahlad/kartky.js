@@ -12,11 +12,13 @@
     if (!d.open || d.classList.contains('out')) return; d.classList.add('out');
     setTimeout(function () { d.classList.remove('out'); d.close(); if (d._from) d._from.focus({ preventScroll: true }); if (d._after) d._after(); }, still ? 0 : 290);
   }
-  ['next', 'pc', 'stkd'].forEach(function (i) {
+  function bind(i) {
     var d = $(i); d.addEventListener('cancel', function (e) { e.preventDefault(); close(d); }); d.querySelector('.obk').onclick = function () { close(d); };
     /* klik vedľa zavrie, ale nie keď sa ťah začal v políčku */
     var on = null; d.addEventListener('pointerdown', function (e) { on = e.target; }); d.addEventListener('click', function (e) { if (e.target === d && on === d) close(d); });
-  });
+  }
+  ['next', 'pc', 'stkd'].forEach(bind);
+  window.JWC_ov = { open: open, close: close, bind: bind }; /* používa aj krabica so žrebovaním (krabica.js) */
   var mail = /^[^\s@,;<>?&]+@[^\s@,;<>?&]+\.[^\s@,;<>?&]+$/;
 
   /* kartička */
