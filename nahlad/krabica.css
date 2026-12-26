@@ -1,8 +1,8 @@
 /* Krabica so žrebovaním, 27. 12. 2026 až 2. 1. 2027. Skript krabica.js */
-#h-dbx { left: 996px; top: 588px; width: 88px; height: 86px; }
+#h-dbx { left: 954px; top: 586px; width: 76px; height: 178px; }
 #h-dbx svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: transform .3s var(--ease); }
 #h-dbx .tip { top: -5px; transform: translate(-50%, -100%) scale(calc(1 / var(--k, 1))); transform-origin: 50% 100%; }
-@media (hover: hover) { #h-dbx:hover svg { transform: translateY(-4px) rotate(-1.5deg); } }
+@media (hover: hover) { #h-dbx:hover svg { transform: translateY(-3px); } }
 #dbx { background: rgba(23, 17, 14, .86); color: #F4EFE3; font: 500 15px/1.5 "Plex", monospace; }
 #dbx [hidden] { display: none !important; }
 .dxq { position: relative; display: grid; grid-template-columns: auto minmax(0, 360px); align-items: center; gap: 56px; padding: 28px 20px 84px; }
@@ -36,7 +36,7 @@
 @media (max-height: 500px) and (min-width: 761px) { .e1 .dxt, .e2 .dxt { width: 230px; } }
 @media (prefers-reduced-motion: reduce) { .dxt, .dxt .dxi { transition-duration: .01s !important; } }
 /* nápoveda pri krabici: na telefóne sa nesmie orezať ani prekryť pokladňu */
-@media (max-width: 760px) { #h-dbx .tip { transform: translate(-74%, -100%) scale(calc(1 / var(--k, 1))); transform-origin: 74% 100%; } }
+@media (max-width: 760px) { #h-dbx .tip { top: 1px; transform: translate(-56%, -100%) scale(calc(1 / var(--k, 1))); transform-origin: 56% 100%; } }
 @media (max-height: 500px) and (min-width: 761px) { #h-dbx .tip { opacity: 0; } }
 /* telefón: tlačidlo späť je pod formulárom, nech nezakrýva políčka */
 @media (max-width: 760px), (max-height: 500px) { #dbx:has(.e1) .obk, #dbx:has(.e2) .obk { position: static; justify-self: start; margin: 0 0 24px 20px; } .dxq.e1, .dxq.e2 { padding-bottom: 20px; } .f3 { font-size: 14px; } .dxq.e3 { padding-bottom: 70px; } }
