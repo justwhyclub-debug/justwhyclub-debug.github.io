@@ -42,3 +42,6 @@
 @media (max-width: 760px), (max-height: 500px) { #dbx:has(.e1) .obk, #dbx:has(.e2) .obk { position: static; justify-self: start; margin: 0 0 24px 20px; } .dxq.e1, .dxq.e2 { padding-bottom: 20px; } .f3 { font-size: 14px; } .dxq.e3 { padding-bottom: 70px; } }
 @media (max-width: 760px) { .f2 .ck { margin-top: 8px; } }
 @media (max-height: 500px) and (min-width: 761px) { .dxq.e3 { padding: 10px 20px; gap: 8px; } .e3 .bxw { width: min(230px, (100dvh - 90px) * .62); } }
+/* Peter 26. 12.: nápis nad krabicou menší než ostatné nápovedy */
+#hid #h-dbx .tip { font-size: 9.5px; padding: 3px 6px; border-width: 1.5px; }
+@media (max-width: 760px) { #hid #h-dbx .tip { font-size: 10px; padding: 3px 6px; } }
