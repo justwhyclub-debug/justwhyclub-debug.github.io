@@ -283,10 +283,12 @@
     window.JWC_room.table(false, dos, function () { stage.classList.remove("gone"); hint.classList.remove("off"); var l = loose[i]; if (l) { l.style.opacity = 1; l.offsetWidth; putBack(l); } if (location.hash === "#archive") lid.focus({ preventScroll: true }); });
   }
   document.getElementById("dB").addEventListener("click", closeDos);
-  /* „Watch the film in our cinema“: prejde do kina a rovno vyberie lístok na tento film */
-  document.getElementById("dF").addEventListener("click", function () {
+  /* „Watch the film in our cinema“: rovno do sály, opona sa otvorí a pustí sa film z tohto spisu */
+  document.getElementById("dF").addEventListener("click", function (e) {
+    e.preventDefault(); if (cur < 0) return;
     var n = FILES.filter(function (f) { return f.yt; }).indexOf(FILES[cur]);
-    setTimeout(function () { var row = document.querySelectorAll("#k-rows .row")[n]; if (row && location.hash === "#cinema") row.click(); }, reduce ? 200 : 1500);
+    location.hash = "cinema";
+    setTimeout(function () { if (location.hash === "#cinema") window.JWC_kino.play(n); }, 80);
   });
   dos.addEventListener("click", function (e) { if (e.target !== dos && e.target !== dPh) return; var b = pins.filter(function (p) { return p.el.classList.contains("big"); })[0]; if (b) big(b); else closeDos(); });
   addEventListener("keydown", function (e) { if (e.key !== "Escape" || cur < 0) return; var b = pins.filter(function (p) { return p.el.classList.contains("big"); })[0]; if (b) big(b); else closeDos(); });

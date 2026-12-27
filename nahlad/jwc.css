@@ -298,3 +298,7 @@ a { color: inherit; text-decoration: none; }
 .stage:not(.open) .closeall { opacity: 0 !important; }
 
 @media (max-width: 760px) { .nav .jwc { top: 50px; } }
+
+/* vrstva s fotkami leží nad textom spisu: kliky púšťa ďalej, chytajú len samotné fotky (inak odkaz do kina len zavrel spis) */
+#dPh { pointer-events: none; }
+#dPh .pin { pointer-events: auto; }
