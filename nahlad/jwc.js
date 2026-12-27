@@ -222,9 +222,10 @@
     return { x: x, y: y, w: k, h: k, k: k, s: n === 5 && pins.filter(function (p) { var m = p.el.querySelector('img'); return m.naturalWidth > m.naturalHeight * 1.2; }).length > 3 ? SL.L : SL[n] };
   }
   function put(p) { p.el.style.left = p.x + "px"; p.el.style.top = p.y + "px"; p.el.style.width = p.w + "px"; p.el.style.transform = "translate(-50%,-50%) rotate(" + p.r + "deg)"; }
-  function layout() {
+  function layout(only) {
     var a = area();
     pins.forEach(function (p, k) {
+      if (only && p !== only) return;
       var s = a.s[k % a.s.length], q = p.img.naturalWidth / p.img.naturalHeight || 1.5;
       p.w = Math.min(a.w * s[2], a.h * s[3] * q); p.h = p.w / q; p.x = a.x + a.w * s[0]; p.y = a.y + a.h * s[1]; p.r = s[4]; p.out = false; p.el.classList.remove("big"); put(p);
       if (p.clip) { p.clip.style.left = p.x + p.w * .1 + "px"; p.clip.style.top = p.y - p.h / 2 - 20 + "px"; }
@@ -269,7 +270,7 @@
       el.className = "pin"; el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", "Photo " + (k + 1) + " from " + file.name + ". Enlarge.");
       im.alt = ""; im.draggable = false; el.appendChild(im); el.style.zIndex = (9 - k) * 2;
       dPh.appendChild(el); if (k < 2) { t.className = "clipw"; t.innerHTML = CLIP; t.style.zIndex = (9 - k) * 2 + 1; dPh.appendChild(t); } else t = null;
-      var p = { el: el, img: im, clip: t }; im.onload = function () { if (cur === i && !zMoved()) layout(); }; im.src = src(ph); bindPin(p); return p;
+      var p = { el: el, img: im, clip: t }; im.onload = function () { if (cur === i) layout(zMoved() ? p : null); }; /* fotka načítaná neskoro sa zmenší sama, ostatné ostanú, kde sú */ im.src = src(ph); bindPin(p); return p;
     });
     zTop = 20; layout(); dos.scrollTop = 0;
     dos.classList.add("open"); dos.setAttribute("aria-hidden", "false"); dos.inert = false; hideTag(); stage.classList.add("gone");
