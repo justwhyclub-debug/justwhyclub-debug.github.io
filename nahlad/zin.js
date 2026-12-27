@@ -61,9 +61,10 @@
     var base = stage.getAttribute("data-base") || "ziny/";
     var cap = document.querySelector("[data-zin-cap]");
     var mail = stage.getAttribute("data-mail") || "";
+    var only = stage.hasAttribute("data-book");   // skrinka v House of Why: bez posuvných obálok, len otvorený zin (stage.zin.open / close, udalosť zinclose)
     var covers = ZINES.map(function (z, i) {
       var c = document.createElement("div"); c.className = "zcv"; c.dataset.i = i;
-      c.innerHTML = '<img src="' + src(base, z, 0) + '" alt="' + z.title + ' zine cover">';
+      if (!only) c.innerHTML = '<img src="' + src(base, z, 0) + '" alt="' + z.title + ' zine cover">';
       c.style.setProperty("--ar", z.ratio || .705);
       if (z.thread) c.insertAdjacentHTML("beforeend", THREAD);
       stage.appendChild(c); return c;
@@ -80,7 +81,9 @@
     function layout() {
       var w = cw(); stage.style.setProperty("--cw", w + "px"); stage.style.setProperty("--pw", (w * pk(w)) + "px");
       if (book && reading >= 0) {   // celé párne pixely a výška podľa nich: hrana strany nesmie padnúť na polovicu pixelu
-        var bz = ZINES[reading], bw = 2 * Math.round(w * pk(w) * (bz.size || 1) / 2), bh = 2 * Math.round(bw / (bz.ratio || .705) / 2);
+        var bz = ZINES[reading], bw = 2 * Math.round(w * pk(w) * (bz.size || 1) / 2), bh;
+        if (only) bw = Math.min(bw, 2 * Math.round((innerHeight - 150) * (bz.ratio || .705) / 2));
+        bh = 2 * Math.round(bw / (bz.ratio || .705) / 2);
         var ox = stage.clientWidth / 2 % 1, oy = stage.clientHeight / 2 % 1;
         book.style.setProperty("--pw", bw + "px"); book.style.height = bh + "px";
         book.style.margin = (-bh / 2 - oy) + "px 0 0 " + (-bw - ox) + "px";
@@ -192,17 +195,18 @@
     }
     function open(i) {
       reading = i; target = i;
+      if (only) pos = i;
       covers.forEach(function (c, k) { c.classList.toggle("sel", k === i); });
       stage.classList.add("reading");
       uiT.textContent = ZINES[i].title + " · " + ZINES[i].sub; 
       build(i); layout(); t = 0; render();
-      setTimeout(function () { stage.classList.add("booked"); }, 520);
+      setTimeout(function () { stage.classList.add("booked"); }, only ? 60 : 520);
     }
     function close() {
       if (reading < 0) return;
       goTo(0, function () {
         stage.classList.remove("booked");
-        setTimeout(function () { stage.classList.remove("reading"); reading = -1; uiCl.hidden = true; covers.forEach(function (c) { c.classList.remove("sel"); }); }, 200);
+        setTimeout(function () { stage.classList.remove("reading"); reading = -1; uiCl.hidden = true; stage.dispatchEvent(new Event("zinclose")); covers.forEach(function (c) { c.classList.remove("sel"); }); }, 200);
       });
     }
     uiCl.addEventListener("click", close);
@@ -231,7 +235,10 @@
     book.addEventListener("pointerup", function () {
       if (!bdrag) return; bdrag = false; book.classList.remove("drag");
       var moved = Math.abs(t - bt0);
-      if (moved < .02) return;                       // len klik: nechaj, ako je
+      if (moved < .02) {                             // len klik: nechaj, ako je; v skrinke ťuknutie na pravú / ľavú stranu listuje
+        if (only) { var br = book.getBoundingClientRect(), n = Math.round(t); goTo(n === 0 || (n < L && lastX > br.left + br.width / 2) ? n + 1 : n - 1); }
+        return;
+      }
       if (Math.abs(vel) > .5) goTo(vel < 0 ? Math.ceil(t) : Math.floor(t));
       else if (t % 1 > .15 && t % 1 < .85) { tTarget = t; }   // pustil v polovici: list ostane, kde je (držím papier)
       else goTo(Math.round(t));
@@ -247,6 +254,7 @@
     }, { passive: false });
 
     addEventListener("resize", function () { layout(); if (reading >= 0) render(); });
-    layout(); tick();
+    stage.zin = { open: open, close: close, list: ZINES };
+    layout(); if (!only) tick();
   });
 })();
