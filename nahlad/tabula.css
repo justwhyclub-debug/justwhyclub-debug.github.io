@@ -1,0 +1,20 @@
+/* Malá kino tabula pri gramofóne (Instagram, YouTube). Skript tabula.js */
+#h-soc { left: 1450px; top: 486px; width: 126px; height: 140px; }
+#h-soc svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; } #h-soc .sd { width: 126px; height: 140px; }
+#h-soc .fc { width: 300px; height: 334px; transform-origin: 0 0; }
+@media (hover: hover) { #h-soc { transition: transform .3s var(--ease); } #h-soc:hover { transform: translateY(-3px); } .dark #h-soc:hover { z-index: 4; } }
+
+#soc { background: #7B4A2C; }
+.sb { width: min(520px, 88vw); margin: 24px 0 76px; background: #F4EFE3; border: 5px solid #17120e; box-sizing: border-box; box-shadow: 0 18px 0 -8px rgba(23, 18, 14, .4); transform: rotate(-1deg); }
+.sb h2 { padding: 20px 10px; background: #0047AB; color: #F4EFE3; border-bottom: 5px solid #17120e; font: 500 clamp(30px, 8vw, 46px)/1 "Plex", monospace; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+.sb a { display: block; padding: 24px 26px 22px; color: #17120e; text-decoration: none; border-bottom: 5px solid #17120e; -webkit-tap-highlight-color: transparent; }
+.sb b { display: block; font: 500 clamp(32px, 9.4vw, 52px)/1 "Plex", monospace; letter-spacing: .02em; text-transform: uppercase; }
+.sb span { display: block; margin-top: 9px; font: 500 16px/1.2 "Plex", monospace; }
+.sb .yt b { color: #B8402B; }
+.sb a:focus-visible { outline: 4px solid #0047AB; outline-offset: -9px; } .sb a:active { background: #EFC75A; }
+@media (hover: hover) { .sb a:hover { background: #EFC75A; } }
+.bl { display: flex; justify-content: space-between; padding: 11px 16px; background: #B8402B; } .bl i { width: 14px; height: 14px; border-radius: 50%; background: #FFD98A; border: 3px solid #17120e; box-sizing: border-box; }
+@media (max-height: 500px) { .sb { margin: 12px 0 66px; } .sb h2 { padding: 9px; font-size: 26px; } .sb a { padding: 11px 20px 10px; } .sb b { font-size: 32px; } .sb span { margin-top: 4px; } .bl { padding: 6px 16px; } }
+/* nápoveda gramofónu na telefóne nesmie zakryť tabuľu ani nápovedu kina */
+@media (max-width: 760px) { #h-gramo .tip { left: 98%; } }
+@media (max-height: 500px) and (min-width: 761px) { #h-gramo .tip { left: -42%; } }
