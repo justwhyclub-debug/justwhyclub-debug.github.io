@@ -20,6 +20,8 @@ html, body { height: 100%; overflow: hidden; }
 #rm button:active img { transform: scale(.98); }
 #h-booth .tip { top: 83%; } #h-cinema .tip { top: 58%; } #h-journal .tip { left: 92%; top: 262%; }
 .away .tip { opacity: 0; }
+/* štítky sú tiež tlačidlá (mobilné UX, 29. 12.); len v izbe, nie v detaile */
+body:not(.away) :is(#h-case, #h-journal, #h-gramo) .tip { pointer-events: auto; cursor: pointer; }
 
 #rm .post .tip { top: 50%; opacity: 0; transition: opacity .2s; } #rm .post:focus-visible .tip { opacity: 1; }
 @media (hover: hover) { #rm .post:hover .tip { opacity: 1; } }
