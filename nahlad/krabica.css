@@ -45,3 +45,5 @@
 /* Peter 26. 12.: nápis nad krabicou menší než ostatné nápovedy */
 #hid #h-dbx .tip { font-size: 9.5px; padding: 3px 6px; border-width: 1.5px; }
 @media (max-width: 760px) { #hid #h-dbx .tip { font-size: 10px; padding: 3px 6px; } }
+
+.dxf form p a { color: inherit; text-underline-offset: 3px; white-space: nowrap; }

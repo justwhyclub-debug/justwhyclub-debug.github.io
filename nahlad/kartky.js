@@ -60,7 +60,7 @@
 
   /* pohľadnica */
   var pc = $('pc'), F = { q: $('pcq'), m: $('pcm'), f: $('pcf'), t: $('pct') }, em = $('pce'), hint = $('pch'), got = false, MAX = { q: 60, m: 140, f: 40, t: 40 };
-  function flip(b) { pc.classList.toggle('rev', b); pc.querySelector('.fc2.b').inert = !b; pc.querySelector('.fc2.f').inert = b; hint.textContent = b ? (got ? 'It is your turn now' : 'Ask a friend one question') : 'Click the photo to turn it over'; }
+  function flip(b) { pc.classList.toggle('rev', b); pc.querySelector('.fc2.b').inert = !b; pc.querySelector('.fc2.f').inert = b; hint.textContent = b ? (got ? 'It is your turn now' : 'Ask a friend one question') : (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the photo to turn it over'; }
   function stamp(d) { var a = (d || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })).split(' '); $('pd1').textContent = a.slice(0, 2).join(' ').toUpperCase(); $('pd2').textContent = a[2] || ''; }
   function mode(g) { got = g; pc.classList.toggle('got', g); Object.keys(F).forEach(function (k) { F[k].readOnly = g; }); $('pcgo').textContent = g ? 'Write back' : 'Send by e-mail'; $('pcl').hidden = g; }
   function fresh() { mode(false); stamp(); flip(false); }
