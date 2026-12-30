@@ -1,0 +1,42 @@
+/* Kino na stránke Just Why Club: druhá obrazovka pod kufríkom. Skript: kino.js, filmy: filmy.js */
+#kino{overflow:hidden}
+#kino{--ink:#241A13;--paper:#F4EFE3;color:var(--ink);font:400 14px/1.45 Plex,monospace}#kino *,#k-hall *{margin:0}
+:where(#kino,#k-hall) button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+#kino :focus-visible,#k-hall :focus-visible{outline:2.5px solid var(--blue);outline-offset:3px}
+#k-sc{position:absolute;width:1280px;height:800px;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+#k-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:url(#wob)}
+#k-bg *{stroke:#17120e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}#k-bg .n{stroke:none}#k-bg .thin{stroke-width:1.8}
+#kino .row{position:absolute;left:98px;width:604px;height:41px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font:500 29px/1 Plex;letter-spacing:-.01em;text-transform:uppercase;color:#17120e}
+#kino .row:hover,#kino .row[aria-pressed=true]{color:var(--blue)}
+#k-seller{position:absolute;left:242px;top:412px;width:328px;height:224px;overflow:hidden;pointer-events:none}
+#k-seller .who,#k-seller .cap{transition:transform .4s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+#k-sc.sell #k-seller .who{transform:translateY(7px) rotate(5deg)}
+#k-msg{position:absolute;left:0;right:0;top:768px;text-align:center;font:500 13px Plex;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
+/* lístok */
+:is(#kino,#rm) .tk{position:absolute;color:#17120e}
+:is(#kino,#rm) .tk>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+:is(#kino,#rm) .tk .x{position:absolute;white-space:nowrap;font:500 11px/1.25 Plex;text-transform:uppercase}
+:is(#kino,#rm) .tk i{position:absolute;background:currentColor}
+#kino .d1{width:380px;height:190px}#kino .d2,#kino .d3{width:210px;height:400px}
+#k-my{left:0;top:0;cursor:grab;touch-action:none;z-index:20;visibility:hidden;transform-origin:50% 50%;filter:drop-shadow(0 8px 8px rgba(40,25,15,.25))}
+#k-my.on{visibility:visible}#k-my.mv{transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),clip-path .45s}
+#k-my.drag{cursor:grabbing;filter:drop-shadow(0 22px 18px rgba(40,25,15,.32))}
+#k-door{position:absolute;left:846px;top:196px;width:344px;height:566px;cursor:pointer}
+#k-sc.hot #k-bg .slot{fill:var(--blue)}
+/* kinosála */
+#k-hall{position:fixed;inset:0;background:#17110E;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s;z-index:50;overflow:hidden;color:#EFE8DA}
+#k-hall.on{visibility:visible;opacity:1;transition:opacity .2s}
+#k-scr{position:absolute;left:50%;top:calc(50% + 10px);transform:translate(-50%,-50%);width:min(82vw,calc((100vh - 220px)*16/9));aspect-ratio:16/9;background:#000}
+#k-scr iframe,#k-scr video{position:absolute;inset:0;width:100%;height:100%;border:0}
+#k-hall .pst{position:absolute;inset:0;color:#fff;text-decoration:none}#k-hall .pst img{width:100%;height:100%;object-fit:cover;display:block}#k-hall .pst span{position:absolute;left:28px;bottom:24px;background:#0047AB;padding:12px 18px;font:500 16px Plex;text-transform:uppercase}#k-hall .pst:hover span{background:#F4EFE3;color:#0047AB}
+#k-hall .cur{position:absolute;top:0;bottom:0;width:51%;transition:transform 1.1s cubic-bezier(.65,0,.25,1);background:#9E3324;z-index:3}
+#k-hall .cur svg{position:absolute;inset:0;width:100%;height:100%}
+#k-hall .cur.l{left:0}#k-hall .cur.r{right:0}
+#k-hall.play .cur.l{transform:translateX(-89%)}#k-hall.play .cur.r{transform:translateX(89%)}
+#k-pel{position:absolute;left:0;right:0;top:0;height:88px;z-index:4;width:100%}
+#k-cap{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;gap:34px;z-index:5;font:500 13px Plex;letter-spacing:.04em;text-transform:uppercase;opacity:0;transition:opacity .4s .6s}
+#k-hall.play #k-cap{opacity:1}#k-cap button{text-transform:uppercase}#k-cap a,#k-cap button{color:#EFE8DA;text-decoration:none}#k-cap a:hover,#k-cap button:hover{color:#8DB4F0}
+#k-cap [aria-current]{color:#8DB4F0}
+#k-out{position:absolute;right:24px;top:9px;z-index:6;color:#EFE8DA;font:500 14px Plex;text-transform:uppercase;letter-spacing:.04em;padding:6px 8px}
+@media (prefers-reduced-motion:reduce){#kino *,#k-hall *{transition-duration:.01s!important}}
+@media (max-width:760px){#k-msg{left:50px!important;right:auto!important;width:700px;font-size:24px!important;top:790px!important}#k-cap{flex-wrap:wrap;gap:10px 22px!important;padding:0 16px}}

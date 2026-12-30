@@ -1,0 +1,29 @@
+/* Otváracie skrinky v izbe: ziny vľavo, Mr. Why vpravo. Skript skrinky.js */
+.cab, .cab .in, .cab .dr { position: absolute; left: 0; top: 0; width: 1680px; height: 860px; pointer-events: none; } .cab[hidden] { display: none; }
+.cab svg { position: absolute; left: 0; top: 0; width: 1680px; height: 860px; overflow: visible; }
+.cab .in img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; } .cab .in img:not(.mw) { outline: 5px solid #17120e; }
+.cab .zz { font: 500 20px "Plex", monospace; fill: #F4EFE3; stroke-linecap: round; } .cab .zz path { stroke: #EFC75A; stroke-width: 3; }
+#rm #hid .cabd { left: 0; top: 0; width: 1680px; height: 860px; } #rm #hid .cabd:focus-visible { outline: none; box-shadow: none; background: rgba(0, 71, 171, .45); }
+#rm .win.gone svg { transform: translateY(130%); transition: transform .3s ease-in; } #rm .win.gone i { display: none; }
+
+/* skrinka zblízka */
+#zn { background: #3A271B; overflow: hidden; }
+.shf { --ch: min(35vh, 330px); display: grid; width: min(860px, 100vw); height: 100%; box-sizing: border-box; padding-bottom: 66px; align-content: center; border: solid #17120e; border-width: 0 6px; background: #4A3222; box-shadow: -40px 0 0 #8B8986, 40px 0 0 #8B8986, -46px 0 0 #17120e, 46px 0 0 #17120e; transition: opacity .35s; }
+.rw { position: relative; display: flex; justify-content: space-evenly; align-items: flex-end; padding: 22px 12px 0; }
+/* polica: vrchná plocha, na ktorej ziny stoja, a oceľová hrana */
+.rw::before { content: ""; position: absolute; left: 0; right: 0; bottom: 34px; height: 30px; background: #77726E; border-top: 4px solid #17120e; } .rw::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; box-sizing: border-box; background: #A9A5A1; border: solid #17120e; border-width: 4px 0; }
+.zc { position: relative; z-index: 1; border: 0; padding: 0; background: none; cursor: pointer; perspective: 900px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ln { position: relative; display: block; margin-bottom: 14px; transform-origin: 50% 100%; transform: rotateX(13deg); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.ln img { display: block; height: var(--ch); width: auto; border: 3px solid #17120e; box-sizing: border-box; } .z3 .ln img { height: calc(var(--ch) * .8); }
+/* tieň na stene za opretým zinom: dole pri päte širší, hore sa zin steny dotýka */
+.ln::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: calc(100% + 26px); height: 100%; background: #21150E; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 100%, 0 100%); }
+.zc b { display: block; height: 34px; font: 500 14px/34px "Plex", monospace; letter-spacing: .05em; text-transform: uppercase; color: #17120e; }
+.ov .zc:focus-visible { outline: none; } .zc:focus-visible b { background: #0047AB; color: #F4EFE3; } .zc:active .ln { transform: rotateX(4deg); }
+@media (hover: hover) { .zc:hover .ln { transform: rotateX(2deg) translateY(-8px); } .zc:hover b { color: #0047AB; } }
+#zn.rd .shf { opacity: .16; pointer-events: none; }
+#zn .zst { position: fixed; inset: 0; height: auto; visibility: hidden; pointer-events: none; cursor: default; color: #F4EFE3; } #zn.rd .zst { visibility: visible; pointer-events: auto; }
+#zn .zcv { display: none; } #zn .zui { top: 22px; bottom: auto; padding: 0 var(--pad, 24px); font: 500 13px/1.4 "Plex", monospace; letter-spacing: .04em; text-transform: uppercase; } #zn .zui .pg { padding: 0; } #zn .zui a { color: inherit; } #zn .obk { z-index: 90; }
+@media (max-width: 760px) { .shf { --ch: min(31vh, 58vw); } #zn .zui { padding: 0 16px; gap: 14px; } #zn .zui .r { gap: 14px; text-align: right; } .zc b { font-size: 13px; } }
+/* telefón na šírku: všetky štyri na jednej polici */
+@media (max-height: 500px) { .shf { --ch: min(54vh, 230px); grid-template-columns: 1fr 1fr; width: 100vw; } .rw { padding: 10px 6px 0; } }
+@media (prefers-reduced-motion: reduce) { .ln, .shf, #rm .win.gone svg { transition: none; } }

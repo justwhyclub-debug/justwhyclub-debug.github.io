@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Lístky · House of Why</title><link rel="icon" href="foto/ikona.png"><link rel="apple-touch-icon" href="foto/ikona.png">
+<!-- Pomôcka pre Petra: výroba lístkov do DM. Mená a čísla ostávajú len v jeho prehliadači. -->
+<style>
+@font-face { font-family: "Plex"; src: url("fonty/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+* { box-sizing: border-box; } body { margin: 0 auto; padding: 22px 18px 60px; max-width: 460px; background: #E9E6DF; color: #241A13; font: 500 15px/1.45 "Plex", monospace; }
+h1 { margin: 0 0 16px; font-size: 21px; line-height: 1.2; font-weight: 500; color: #0047AB; text-transform: uppercase; } h2 { margin: 34px 0 8px; font-size: 15px; font-weight: 500; color: #0047AB; text-transform: uppercase; }
+.f { display: grid; grid-template-columns: 1fr 92px; gap: 10px; } label { display: block; font-size: 13px; text-transform: uppercase; }
+input { width: 100%; margin-top: 4px; padding: 11px 12px; border: 2px solid #17120e; border-radius: 0; background: #F4EFE3; color: #0047AB; font: 500 20px/1.2 "Plex", monospace; }
+button { min-height: 46px; padding: 11px 14px; border: 2px solid #17120e; border-radius: 0; background: #F4EFE3; color: #241A13; font: 500 14px/1.2 "Plex", monospace; text-transform: uppercase; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, input:focus-visible { outline: 3px solid #0047AB; outline-offset: 2px; }
+.go { background: #0047AB; color: #F4EFE3; } .row { display: flex; gap: 10px; margin-top: 12px; } .row button { flex: 1; }
+#pv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; } #pv canvas { display: block; width: 100%; height: auto; border: 2px solid #17120e; }
+#st { min-height: 22px; margin: 10px 0 0; } #ls { margin: 0; padding: 0; list-style: none; } #ls li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid #17120e; padding: 5px 0; overflow-wrap: anywhere; } #ls button { min-height: 44px; }
+</style></head><body>
+<h1>Lístky do House of Why</h1>
+<div class="f"><label>Meno<input id="n" maxlength="22" autocomplete="off" autocapitalize="words" placeholder="Marianna"></label><label>Číslo<input id="c" inputmode="numeric" maxlength="3"></label></div>
+<div class="row"><button id="g" aria-pressed="false"></button></div>
+<div id="pv"><canvas id="cf" width="1080" height="1920" aria-label="Predná strana"></canvas><canvas id="cb" width="1080" height="1920" aria-label="Zadná strana"></canvas></div>
+<div class="row"><button class="go" id="sh">Uložiť lístok</button></div><p id="st" role="status"></p>
+<h2>Správa k lístku</h2><div class="row"><button data-t="en">Anglicky</button><button data-t="sk">Slovensky</button></div>
+<h2>Správa v deň otvorenia</h2><div class="row"><button data-t="en2">Anglicky</button><button data-t="sk2">Slovensky</button></div>
+<h2>Vydané lístky</h2><ul id="ls"></ul><div class="row"><button id="cp">Skopírovať zoznam</button></div>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, KEY = 'jwc-listky', L = [], gold = null, img = {}, C = { K: '#17120E', C: '#F4EFE3', Y: '#EFC75A', R: '#B8402B' };
+  try { L = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  var SRC = { b: "jwc/listok/predna-modra.webp", y: "jwc/listok/predna-zlta.webp", z: "jwc/listok/zadna.webp", o: "jwc/listok/opona.webp" };
+  var T = {
+    en: 'Hey {n}, thanks for writing! Here’s your ticket to House of Why, number {c}. It’s a small online lobby we drew for Just Why Club: you pick a film, watch it in our cinema and find the stories behind it in the archive. Keep the ticket. On the back there’s one question for you, and you can drop it in the box on our site and win stickers and a print. Doors open on 27 December. I’ll send you the link that day.',
+    sk: 'Ahoj {n}, ďakujem za správu! Tu je tvoj lístok do House of Why, číslo {c}. Je to malá kreslená miestnosť na webe, kde si vyberieš film, pozrieš si ho v našom kine a v archíve nájdeš príbehy za filmami. Lístok si nechaj. Vzadu je jedna otázka pre teba a na stránke ho môžeš hodiť do krabice a vyhrať nálepky a print. Otvárame 27. decembra a v ten deň ti pošlem link.',
+    en2: 'Hey {n}, we’re open! Here’s your way in: justwhyclub.com\nPick a film, open the archive and drop your ticket {c} in the red box before 3 January. I’d love to know what you think.',
+    sk2: 'Ahoj {n}, máme otvorené! Tu je vstup: justwhyclub.com\nVyber si film, otvor archív a do 2. januára hoď svoj lístok {c} do červenej krabice. Budem rád, keď mi dáš vedieť, ako sa ti tam páčilo.'
+  };
+  function next() { return L.reduce(function (m, x) { return Math.max(m, x.c); }, 0) + 1; }
+  function pad(v) { return ('00' + v).slice(-3); }
+  function num() { return Math.max(1, parseInt($('c').value, 10) || next()); }
+  function isGold() { return gold === null ? num() <= 27 : gold; }
+  function name() { return $('n').value.trim().replace(/\s+/g, ' '); }
+  function draw() {
+    var y = isGold(), f = $('cf').getContext('2d'), b = $('cb').getContext('2d'), W = 860, k = W / 432, H = 772 * k, X = 110, Y = (1920 - H) / 2, s = name().toUpperCase() || 'MENO', z = 28;
+    $('g').textContent = y ? 'Žltý lístok' : 'Modrý lístok'; $('g').setAttribute('aria-pressed', y);
+    [f, b].forEach(function (x) { x.drawImage(img.o, 0, 0, 1080, 1920); }); f.drawImage(y ? img.y : img.b, X, Y, W, H); b.drawImage(img.z, X, Y, W, H);
+    var px = function (v) { return X + (v + 6) * k; }, py = function (v) { return Y + (v + 6) * k; };
+    f.font = '500 ' + z * k + 'px Plex'; var w = f.measureText(s).width; if (w > 205 * k) { z = z * 205 * k / w; f.font = '500 ' + z * k + 'px Plex'; }
+    f.fillStyle = y ? C.K : C.C; f.textAlign = 'left'; f.fillText(s, px(36), py(676));
+    f.fillStyle = y ? C.R : C.Y; f.textAlign = 'right'; f.font = '500 ' + 20 * k + 'px Plex'; f.fillText('NO. ' + pad(num()), px(384), py(642));
+  }
+  function list() {
+    var u = $('ls'); u.textContent = ''; L.slice().sort(function (a, b) { return b.c - a.c; }).forEach(function (x) {
+      var li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('button'); s.textContent = pad(x.c) + ' ' + x.n; b.textContent = 'Otvoriť';
+      b.onclick = function () { $('n').value = x.n; $('c').value = x.c; gold = x.g; draw(); scrollTo(0, 0); }; li.append(s, b); u.append(li);
+    }); if (!L.length) { var e = document.createElement('li'); e.textContent = 'Zatiaľ žiadny'; u.append(e); }
+  }
+  function say(t) { $('st').textContent = t; }
+  function file(id, nm) { var d = $(id).toDataURL('image/jpeg', .95).split(',')[1], a = Uint8Array.from(atob(d), function (c) { return c.charCodeAt(0); }); return new File([a], nm, { type: 'image/jpeg' }); }
+  $('n').oninput = draw; $('c').oninput = function () { this.value = this.value.replace(/\D/g, ''); gold = null; draw(); };
+  $('g').onclick = function () { gold = !isGold(); draw(); };
+  $('sh').onclick = function () {
+    if (!name()) { say('Najprv napíš meno.'); $('n').focus(); return; }
+    var c = num(), o = L.filter(function (x) { return x.c === c; })[0]; if (o && o.n !== name() && !confirm('Číslo ' + pad(c) + ' už má ' + o.n + '. Prepísať?')) return;
+    var fs = [file('cf', 'house-of-why-' + pad(c) + '-front.jpg'), file('cb', 'house-of-why-' + pad(c) + '-back.jpg')];
+    L = L.filter(function (x) { return x.c !== c; }); L.push({ c: c, n: name(), g: isGold() }); try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) {} list(); $('c').value = c;
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: fs })) navigator.share({ files: fs }).then(function () { say('Lístok ' + pad(c) + ' je zapísaný.'); }, function () { say('Zapísané. Obrázky sa neuložili, skús to znova.'); });
+    else { fs.forEach(function (x, i) { setTimeout(function () { var a = document.createElement('a'); a.href = URL.createObjectURL(x); a.download = x.name; a.click(); }, i * 400); }); say('Lístok ' + pad(c) + ' je v Stiahnutých.'); }
+  };
+  function copy(t, m) { navigator.clipboard.writeText(t).then(function () { say(m); }, function () { prompt('Skopíruj text', t); }); }
+  document.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { var o = b.textContent; copy(T[b.dataset.t].replace(' {n}', name() ? ' ' + name() : '').replace('{c}', pad(num())), 'Správa je skopírovaná.'); b.textContent = 'Skopírované'; setTimeout(function () { b.textContent = o; }, 1500); }; });
+  $('cp').onclick = function () { copy(L.slice().sort(function (a, b) { return a.c - b.c; }).map(function (x) { return pad(x.c) + ' ' + x.n; }).join('\n'), 'Zoznam je skopírovaný.'); };
+  /* nový lístok: po otvorení stránky vždy ďalšie voľné číslo; po uložení sa číslo posunie pri zmene mena */
+  $('n').onfocus = function () { if (L.some(function (x) { return x.c === num() && x.n === name(); })) { $('n').value = ''; $('c').value = next(); gold = null; say(''); draw(); } };
+  $('c').value = next(); list();
+  Promise.all(Object.keys(SRC).map(function (k) { return new Promise(function (r, j) { var i = new Image(); i.onload = function () { img[k] = i; r(); }; i.onerror = j; i.src = SRC[k]; }); }).concat(document.fonts.load('500 30px Plex', 'ŽA0'))).then(draw, function () { say('Lístok sa nenačítal, obnov stránku.'); });
+})();
+</script></body></html>

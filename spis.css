@@ -1,0 +1,49 @@
+/* Otvorený spis na stolíku (Petrov výber 23. 12.: otvorený spis + mriežka ako na obale, strieborné sponky).
+   Kreslí sa v rozmere 1240×790 a jwc.js ho zmenší podľa okna; na telefóne ostane len list. */
+.spis { position: absolute; left: 0; top: 0; width: 1240px; height: 790px; transform-origin: 0 0; color: #241A13; font: 400 12.5px/1.5 "Plex", monospace; }
+.sp-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: url(#wob); }
+.sp-bg path { stroke: #17120e; stroke-width: 3; stroke-linejoin: round; }
+.sp-bg path:last-child { stroke-width: 1.4; }
+.sp-dymo { position: absolute; left: 1196px; top: 112px; width: 30px; height: 186px; background: #1d1a18; color: #f3efe6; font: 500 14px/30px "Plex", monospace; letter-spacing: .14em; writing-mode: vertical-rl; text-align: center; text-transform: uppercase; white-space: nowrap; }
+.sheet { position: absolute; left: 632px; top: 24px; width: 540px; height: 738px; transform: rotate(.4deg); background: #F4EFE3; outline: 2px solid #17120e; box-shadow: 0 7px 0 -3px rgba(36,26,19,.2); display: flex; flex-direction: column; --pl: 48px; --lc: 180px; --ts: 1; }
+.hole { position: absolute; left: 15px; width: 16px; height: 16px; border-radius: 50%; background: #DDBF7C; border: 1.6px solid #17120e; }
+.hole:nth-of-type(1) { top: 84px; } .hole:nth-of-type(2) { top: calc(50% - 8px); } .hole:nth-of-type(3) { bottom: 84px; }
+.sh-t { display: flex; height: 176px; border-bottom: 1.6px solid #241A13; }
+.sh-t h2 { margin: 0; padding-left: calc(var(--pl) - 4px); padding-right: 14px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; border-right: 1.6px solid #241A13; font: 400 10px/1 "Plex", monospace; letter-spacing: -.03em; text-transform: uppercase; white-space: nowrap; }
+.sh-t h2 span { display: block; font-size: calc(var(--fs) * var(--ts) * 1px); line-height: .76; }
+.sh-f { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 20px 9px 12px; }
+.sh-f, .sh-k, .sh-p, .who { font: 500 12.5px/1.3 "Plex", monospace; text-transform: uppercase; }
+.sh-k { padding: 13px 20px 13px var(--pl); border-bottom: 6px solid #241A13; }
+.sh-k[hidden] { display: block; padding: 0; height: 0; } /* bez podtitulu ostane len hrubá čiara */
+.sh-p { display: grid; grid-template-columns: 172px 1fr auto; padding: 12px 20px 16px var(--pl); border-bottom: 1.6px solid #241A13; }
+.sh-p span:last-child { text-align: right; }
+.sh-b { flex: 1; display: grid; grid-template-columns: var(--lc) 1fr; min-height: 0; }
+.sh-l { position: relative; padding: 20px 14px 0 var(--pl); border-right: 1.6px solid #241A13; }
+.sh-l img { display: block; width: 116px; height: 150px; object-fit: cover; }
+.faces.more img { width: 92px; height: 92px; margin-bottom: 11px; }
+.sh-r { padding: 18px 22px 0 16px; }
+.sh-r p { margin: 0 0 14px; } .sh-r .who { margin-bottom: 22px; }
+.cred { font-size: 10.5px; text-transform: uppercase; color: #5f4a3a; }
+#dF { display: inline-block; padding: 8px 0; color: var(--blue); font: 500 13px/1.4 "Plex", monospace; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+#dF[hidden] { display: none; }
+#dF:hover { text-decoration-thickness: 3px; }
+#dF:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.tag-w { position: absolute; left: 44px; bottom: 30px; padding: 8px 11px; background: #FBF8F0; outline: 1.5px solid #17120e; transform: rotate(-2deg); text-align: center; white-space: nowrap; }
+.tag-w::before, .tag-w::after { content: ""; position: absolute; top: 4px; bottom: 4px; border-left: 1.6px dashed #a8967f; } .tag-w::before { left: 5px; } .tag-w::after { right: 5px; }
+.tag-w small { display: block; font: 500 7.5px/1.3 "Plex", monospace; letter-spacing: .1em; text-transform: uppercase; }
+.tag-w b { display: block; font: italic 400 12.5px/1.35 "Plex", monospace; letter-spacing: -.02em; }
+.pin, .v2 .pin { background: #FBF9F3; outline: none; } /* fotky len s bielym okrajom (Peter 23. 12.) */
+.dos:not(.ready) .pin { transition: none; }
+
+@media (max-width: 760px) {
+  .spis { left: 6%; top: 20px; width: 88%; height: auto; max-height: 64%; overflow: hidden auto; transform: rotate(-.4deg); outline: 2px solid #17120e; box-shadow: 0 7px 0 -3px rgba(36,26,19,.2); scrollbar-width: none; }
+  .sp-bg, .sp-dymo, .hole, .sh-k, .sh-k[hidden], .tag-w { display: none; }
+  .sheet { position: static; width: auto; height: auto; transform: none; outline: 0; box-shadow: none; --pl: 14px; --lc: 88px; --ts: .6; }
+  .sh-t { height: 104px; border-bottom-width: 5px; } .sh-t h2 { padding-right: 9px; }
+  .sh-f { padding: 0 12px 8px 9px; } .sh-f, .sh-p, .who { font-size: 11.5px; }
+  .sh-p { grid-template-columns: 1.25fr 1fr auto; column-gap: 8px; padding: 8px 12px 9px var(--pl); }
+  .sh-l { padding: 14px 10px 0 var(--pl); } .sh-l img { width: 64px; height: 84px; } .faces.more img { width: 64px; height: 64px; margin-bottom: 8px; }
+  .sh-r { padding: 12px 14px 6px 12px; } .sh-r p { margin-bottom: 8px; } .sh-r .who { margin-bottom: 10px; }
+  .cred { font-size: 10px; } #dF { font-size: 12.5px; padding: 9px 0; }
+}
+@media (max-width: 760px) and (max-height: 700px) { .spis { top: 14px; max-height: 70%; } .sh-r { font-size: 12px; line-height: 1.42; } .cred { display: none; } }

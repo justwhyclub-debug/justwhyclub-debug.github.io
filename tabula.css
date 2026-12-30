@@ -1,0 +1,15 @@
+/* Malá kino tabula pri gramofóne (Instagram, YouTube): riadky sú priame odkazy. Skript tabula.js */
+#h-soc { position: absolute; left: 1450px; top: 486px; width: 126px; height: 140px; transform-origin: 0 82%; }
+#h-soc svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; } #h-soc .sd { width: 126px; height: 140px; }
+#h-soc .fc { width: 300px; height: 334px; transform-origin: 0 0; }
+#h-soc .ri, #h-soc .ry { fill: #F4EFE3; }
+/* plocha na klik je o kus väčšia než tabula, delí sa medzi riadkami */
+#h-soc a { position: absolute; z-index: 1; inset: -14px; pointer-events: auto; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#h-soc .ig { clip-path: polygon(0 0, 100% 0, 100% 56%, 0 46%); } #h-soc .yt { clip-path: polygon(0 46%, 100% 56%, 100% 100%, 0 100%); }
+#h-soc .ig:focus-visible ~ .fc .ri, #h-soc .yt:focus-visible ~ .fc .ry, #h-soc .ig:active ~ .fc .ri, #h-soc .yt:active ~ .fc .ry { fill: #EFC75A; } #h-soc a:focus { outline: none; }
+@media (hover: hover) { #h-soc .ig:hover ~ .fc .ri, #h-soc .yt:hover ~ .fc .ry { fill: #EFC75A; } .dark #h-soc:hover { z-index: 4; } }
+/* nápoveda gramofónu na telefóne nesmie zakryť tabuľu ani nápovedu kina */
+@media (max-width: 760px) { #h-gramo .tip { left: 98%; } }
+@media (max-height: 500px) and (min-width: 761px) { #h-gramo .tip { left: -42%; } }
+/* užšie okno počítača odreže pravý okraj izby: menšia tabula bližšie ku gramofónu */
+@media (min-width: 761px) and (max-aspect-ratio: 173/100) { #h-soc { transform: translateX(-15px) scale(.74); } }
